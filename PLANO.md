@@ -1,0 +1,265 @@
+# PLANO.md — GitHub Wrapped (Next.js 16 + Supabase)
+
+Programação para Internet II · IFPI · entrega até 16/12/2026
+
+## Decisões do projeto
+
+- **Framework:** Next.js 16 (App Router) + TypeScript, criado com `npx create-next-app@latest --yes`
+- **Banco:** Supabase, acessado só no servidor com `@supabase/supabase-js` e a chave secreta
+- **Estilo:** CSS Modules, com variáveis CSS (`--bg`, `--fg`, `--accent`) para a identidade visual e as paletas
+- **Hospedagem:** Vercel (Hobby)
+- **Bônus escolhido:** paletas aleatórias. Cada Wrapped gerado recebe uma paleta sorteada, guardada no banco e aplicada na capa, nas telas e no resumo
+- **Identidade visual:** protótipo `proposta-02-aprimorada.html` (stories 9:16, mobile primeiro, tipografia grande, números como protagonistas), com liberdade para ajustes durante a implementação. Pontos que o protótipo define e que viram base do projeto:
+  - Moldura 9:16 centralizada (`container-type: size`) com medidas em `cqw`, que escalam com a largura da moldura
+  - Fundo azul-escuro `#0a0a23`, destaque ciano `#00e5c3`, roxo `#7b5cff` e rosa `#e0508f`
+  - Fonte principal Trebuchet MS/system-ui e fonte monoespaçada nos rótulos pequenos
+  - Gradiente de fundo diferente em cada tela (`--a` e `--b`), animação de entrada com blur, contagem animada dos números e barras de progresso
+  - Áreas de toque: 30% esquerdo volta, 70% direito avança
+  - Avanço automático de 6 segundos por tela (valor do protótipo, pode mudar)
+
+## Como trabalhar cada etapa
+
+1. Pedir ao agente só aquela etapa, citando o requisito do enunciado.
+2. Pedir que explique o que gerou e por que o Next.js resolve daquele jeito.
+3. Rodar, testar e conferir o "Pronto quando".
+4. Fazer o commit da etapa.
+5. Escrever em 2 ou 3 linhas o que aprendi, na seção "Aprendi" da etapa.
+
+Regra: se eu não consigo explicar a etapa, eu não avanço.
+
+Prompt-modelo para o agente:
+
+> Siga o AGENTS.md e a documentação do Next.js instalada no projeto. Vamos implementar apenas a etapa N do PLANO.md. Implemente, depois me explique cada arquivo criado e por que essa é a forma do Next.js 16 resolver isso.
+
+## Cronograma
+
+| Quando | Etapas |
+| --- | --- |
+| 14/12 (hoje) | 0 a 5: projeto no ar, rotas, layouts, dados e geração do Wrapped |
+| 15/12 | 6 a 11: player, loading, erros, cache, API Routes, reações e ranking |
+| 16/12 (manhã) | 12 e 13: modal de compartilhar, README, deploy final, vídeo e entrega no Classroom |
+
+Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, paletas extras, ranking por reações. Os 10 recursos mínimos vêm antes de qualquer extra.
+
+---
+
+## Etapa 0 — Preparação e primeiro deploy
+
+**Objetivo:** ter o esqueleto publicado desde o início, para não descobrir problema de deploy no último dia.
+
+- Criar o projeto com `npx create-next-app@latest --yes` e ler o `AGENTS.md` gerado
+- Criar o repositório público no GitHub e dar o primeiro push
+- Criar o projeto no Supabase, rodar o script do enunciado no SQL Editor e salvar em `supabase/schema.sql`
+- A paleta não exige mudança no schema: ela é gravada pelo app dentro do `data` (jsonb), por exemplo `data.palette`. Opcional: documentar o formato em um comentário no `schema.sql`
+- Criar o token pessoal do GitHub
+- Configurar `.env.local` com `GITHUB_TOKEN`, `SUPABASE_URL` e `SUPABASE_SECRET_KEY`, todos sem `NEXT_PUBLIC_`
+- Conectar o repositório à Vercel e cadastrar as mesmas variáveis
+
+**Arquivos:** `supabase/schema.sql`, `.env.local` (fora do Git), `.gitignore`
+**Pronto quando:** a página inicial padrão abre na URL da Vercel e `.env.local` não está no repositório.
+**Commit:** `chore: projeto base, schema do banco e primeiro deploy`
+
+**O que fiz:**
+- Criei o projeto Next.js com `create-next-app` e hospedei na Vercel.
+- Criei o projeto no Supabase e rodei o script SQL no SQL Editor, gerando as tabelas `wrapped` e `reactions`.
+- Armazenei as chaves secretas (da API do GitHub e do Supabase) e as defini como variáveis de ambiente  no `.env.local` e na Vercel.
+
+**O que aprendi:**
+
+| Tema | Aprendizado |
+| --- | --- |
+| RLS (Row Level Security) | É uma restrição de acesso às linhas de uma tabela, definida no próprio banco. Com a chave publicável, uma operação (select, insert, update, delete) só é permitida se existir uma policy que a autorize. No meu script só há policy de leitura. |
+| Chave secreta | Tem o papel `service_role`, ignora a RLS e dá acesso total ao banco. Por isso fica só no servidor: no `.env.local` e como variável de ambiente na Vercel, sem o prefixo `NEXT_PUBLIC_`. |
+| Vazamento | Se a chave secreta vazar, qualquer pessoa pode ler e alterar todo o banco. É preciso apagá-la no painel e criar outra. |
+| Campo `data` (jsonb) | Guarda as métricas num JSON dentro da própria linha, sem colunas separadas para cada métrica. |
+| `unique (username, year)` | Garante uma única retrospectiva por usuário e ano, o que permite atualizar em vez de duplicar. |
+
+## Etapa 1 — Sistema de Roteamento (recurso 1)
+
+**Objetivo:** montar todas as rotas com páginas provisórias.
+
+- Rotas estáticas: `/` e `/ranking`
+- Rotas dinâmicas: `/[usuario]` e `/[usuario]/[tela]`
+- Route group `(site)` envolvendo tudo
+- Pastas `compartilhar/page.tsx` e `@modal/(.)compartilhar/page.tsx` com `default.tsx` (conteúdo real fica para a etapa 12)
+
+**Arquivos:** `app/(site)/page.tsx`, `app/(site)/ranking/page.tsx`, `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/[tela]/page.tsx`
+**Pronto quando:** todas as URLs abrem uma página provisória, inclusive `/torvalds/numeros`.
+**Commit:** `feat: estrutura de rotas`
+**Aprendi:** _(preencher)_
+
+## Etapa 2 — Sistema de Layouts e identidade visual (recurso 2)
+
+**Objetivo:** layout raiz, layout do player e a base visual.
+
+- `app/layout.tsx` com `metadata` e fontes via `next/font`
+- `app/(site)/[usuario]/layout.tsx` que recebe o slot `{modal}`
+- `app/(site)/[usuario]/[tela]/layout.tsx` com o esqueleto do player (a barra de progresso fica aqui, para não remontar entre telas)
+- Variáveis CSS globais portadas do protótipo (`--bg`, `--fg`, `--ac`, `--a`, `--b`, fontes) em `globals.css`
+- Fonte monoespaçada carregada com `next/font` (por exemplo, JetBrains Mono ou Geist Mono), já que o requisito pede `next/font`; a fonte principal pode continuar Trebuchet MS/system-ui ou ser trocada
+- Módulo de estilo da moldura 9:16 (`container-type: size`, unidades `cqw`) e das animações (`in`, `pop`, `dr`, `fl`) em CSS Modules
+- Atenção: seletores de elemento puro (como `button`, `input`, `svg` do protótipo) não funcionam isolados em CSS Modules; use classes ou `:global` com cuidado
+
+**Arquivos:** `app/layout.tsx`, `app/globals.css`, `[usuario]/layout.tsx`, `[tela]/layout.tsx`
+**Pronto quando:** trocar de tela não reinicia o layout do player, e o título da aba vem do `metadata`.
+**Commit:** `feat: layouts raiz e do player, tokens visuais`
+**Aprendi:** _(preencher)_
+
+## Etapa 3 — Busca de dados e Server Components (recursos 6 e 7)
+
+**Objetivo:** buscar no GitHub, calcular as métricas e ler/gravar no Supabase, tudo no servidor.
+
+- `lib/github.ts`: `getUser`, `getRepos`, `getEvents`, com `Authorization: Bearer` só no servidor
+- `lib/metrics.ts`: números do ano, top 5 linguagens, repositório destaque, ritmo (dia da semana e faixa de horário), com aviso dos últimos 30 dias e até 300 eventos
+- `lib/supabase.ts`: cliente do servidor, sem cookies
+- 404 do GitHub vira `notFound()`; 403 e 429 viram erro que sobe para o `error.tsx`
+- Testar as funções com uma página provisória em Server Component
+
+**Arquivos:** `lib/github.ts`, `lib/metrics.ts`, `lib/supabase.ts`
+**Pronto quando:** uma página provisória mostra as métricas de um usuário real e o token não aparece no navegador (conferir nas ferramentas do navegador).
+**Commit:** `feat: busca de dados e cálculo de métricas`
+**Aprendi:** _(preencher)_
+
+## Etapa 4 — Server Action `gerarWrapped` e paletas aleatórias (recurso 9, parte 1 + bônus)
+
+**Objetivo:** formulário da Home que gera, salva e redireciona.
+
+- `lib/palettes.ts` com 6 a 8 paletas já testadas para contraste. Modelo sugerido a partir do protótipo: fundo, texto, destaque (`--ac`) e três cores base (`c1`, `c2`, `c3`); cada tela monta seu gradiente (`--a` e `--b`) combinando duas delas por rotação, em vez de guardar cinco pares por paleta. A paleta original do protótipo (azul-escuro, ciano, roxo, rosa) pode ser uma das opções
+- `gerarWrapped` em `lib/actions.ts`: valida o nome de usuário (formato do GitHub), busca e calcula, sorteia a paleta, grava em `wrapped` (upsert por `username` + `year`) com a paleta dentro de `data`, chama `updateTag` e redireciona para `/[usuario]`
+- Formulário na Home como Client Component (`'use client'` só nele), com estado pendente
+- Ao atualizar um Wrapped existente, a paleta já gravada é mantida
+
+**Arquivos:** `lib/palettes.ts`, `lib/actions.ts`, `app/(site)/page.tsx`, componente do formulário
+**Pronto quando:** digitar um usuário cria a linha no Supabase, redireciona para a capa, e usuários diferentes recebem paletas diferentes.
+**Commit:** `feat: gerarWrapped com paleta aleatória`
+**Aprendi:** _(preencher)_
+
+## Etapa 5 — Capa e telas da retrospectiva (recurso 6, parte visual)
+
+**Objetivo:** as 5 telas lendo do banco, em Server Components.
+
+- Capa `/[usuario]`: avatar, nome, ano, botão "Começar" (com `<Link>`)
+- Telas: `numeros`, `linguagens`, `destaque`, `ritmo`, `resumo`
+- O layout aplica a paleta do Wrapped como variáveis CSS (`style` no contêiner)
+- Resumo mostra os destaques e a contagem de reações (valor provisório até a etapa 11)
+
+**Arquivos:** `[usuario]/page.tsx`, `[usuario]/[tela]/page.tsx`, componentes de cada tela
+**Pronto quando:** as 5 telas abrem na ordem, cada uma com a paleta do seu Wrapped.
+**Commit:** `feat: capa e telas da retrospectiva`
+**Aprendi:** _(preencher)_
+
+## Etapa 6 — Sistema de Navegação e player (recurso 3)
+
+**Objetivo:** player de stories funcional.
+
+- Client Component do player: barra de progresso, avanço automático, clique e setas do teclado (esquerda e direita)
+- `useRouter` para avançar e voltar; `<Link>` entre telas
+- Tempo por tela como constante em um único lugar (6 segundos, como no protótipo; o enunciado deixa o valor em aberto)
+- No protótipo tudo é uma página só com estado global; no Next.js, o player (barra, timer, setas) vive no layout do player como Client Component e cada tela é uma rota Server Component. A barra de progresso precisa saber a tela atual (`usePathname` ou parâmetro) sem remontar
+- Limpar timers e listeners ao sair da tela
+
+**Arquivos:** componente do player, `[tela]/layout.tsx`
+**Pronto quando:** a barra avança sozinha, as setas funcionam e na última tela o player para.
+**Commit:** `feat: player de stories com navegação`
+**Aprendi:** _(preencher)_
+
+## Etapa 7 — Loading e Streaming (recurso 4)
+
+- `loading.tsx` nas telas da retrospectiva
+- Ao menos dois `<Suspense>` independentes na Home ou no Ranking (por exemplo, "mais vistos" e "mais reagidos")
+
+**Arquivos:** `[tela]/loading.tsx`, `page.tsx` da Home ou do Ranking
+**Pronto quando:** com a rede limitada nas ferramentas do navegador, o esqueleto aparece primeiro e cada bloco da Home entra no seu tempo.
+**Commit:** `feat: loading e streaming`
+**Aprendi:** _(preencher)_
+
+## Etapa 8 — Tratamento de Erros (recurso 5)
+
+- `not-found.tsx` em `[usuario]` para usuário inexistente
+- `error.tsx` em `[tela]` com botão "Tentar de novo" (`reset`)
+- Testar os dois: usuário inexistente (404) e limite da API (simular com token inválido ou muitas chamadas)
+
+**Arquivos:** `[usuario]/not-found.tsx`, `[tela]/error.tsx`
+**Pronto quando:** um usuário que não existe mostra a página própria e uma falha da API mostra o botão de tentar de novo.
+**Commit:** `feat: tratamento de erros`
+**Aprendi:** _(preencher)_
+
+## Etapa 9 — Sistema de Cache (recurso 8)
+
+- `'use cache'` + `cacheLife` + `cacheTag('wrapped-' + usuario)` nas chamadas ao GitHub e no Ranking
+- Lembrar: dentro de função com `'use cache'` não dá para ler `cookies()` ou `headers()`
+- `updateTag` com a mesma tag em `reagir` e no botão "Atualizar"
+- Botão "Atualizar" (Server Action): busca de novo, regrava e invalida a tag
+
+**Arquivos:** `lib/github.ts`, funções do Ranking, `lib/actions.ts`
+**Pronto quando:** a segunda abertura de um Wrapped não chama o GitHub, e "Atualizar" mostra os dados novos.
+**Commit:** `feat: cache com tags e atualização`
+**Aprendi:** _(preencher)_
+
+## Etapa 10 — API Routes (recurso 10)
+
+- `GET /api/wrapped/[usuario]`: JSON salvo, 404 se não existir
+- `POST /api/wrapped/[usuario]/view`: chama `increment_views` no Supabase
+- Disparar o registro de visualização na capa (uma vez por visita)
+
+**Arquivos:** `app/api/wrapped/[usuario]/route.ts`, `app/api/wrapped/[usuario]/view/route.ts`
+**Pronto quando:** o GET devolve o JSON (e 404 para quem não existe) e o contador `views` sobe no banco.
+**Commit:** `feat: API Routes de consulta e visualização`
+**Aprendi:** _(preencher)_
+
+## Etapa 11 — Reações e Ranking (recurso 9, parte 2)
+
+- `reagir` com `useActionState` e estado pendente, validando o `kind` (fogo, palmas, uau)
+- Contagem de reações no resumo
+- `/ranking`: mais vistos e mais reagidos, com cache e tag
+
+**Arquivos:** `lib/actions.ts`, componente de reações, `ranking/page.tsx`
+**Pronto quando:** reagir grava no banco, atualiza a contagem e o Ranking reflete os dados.
+**Commit:** `feat: reações e ranking`
+**Aprendi:** _(preencher)_
+
+## Etapa 12 — Compartilhar como modal (fechamento do recurso 1)
+
+- Conteúdo real em `compartilhar/page.tsx` (página completa) e em `@modal/(.)compartilhar/page.tsx` (modal)
+- Link "Compartilhar" no resumo; botão de copiar o link público
+- Conferir: clicando abre modal; abrindo a URL direto mostra a página completa
+
+**Pronto quando:** os dois comportamentos funcionam.
+**Commit:** `feat: intercepting route do compartilhar`
+**Aprendi:** _(preencher)_
+
+## Etapa 13 — Fechamento: README, deploy e vídeo
+
+- README com como rodar localmente, variáveis de ambiente e a tabela requisito → arquivo(s) dos 10 recursos (abaixo)
+- Conferir deploy na Vercel com o banco em nuvem e as variáveis certas
+- Revisar `.gitignore`, repositório público e histórico de commits
+- Gravar o vídeo no YouTube (público ou não listado) com a avaliação crítica do Next.js, seguindo o roteiro do enunciado
+- Entregar no Classroom: link do repositório, do app e do vídeo
+
+**Commit:** `docs: README e plano final`
+**Aprendi:** _(preencher)_
+
+---
+
+## Tabela para o README: requisito → arquivo(s)
+
+| # | Recurso | Arquivo(s) |
+| --- | --- | --- |
+| 1 | Roteamento | `app/(site)/...`, `@modal/(.)compartilhar/page.tsx` |
+| 2 | Layouts | `app/layout.tsx`, `[tela]/layout.tsx` |
+| 3 | Navegação | componente do player |
+| 4 | Loading e Streaming | `[tela]/loading.tsx`, Home/Ranking |
+| 5 | Erros | `not-found.tsx`, `error.tsx` |
+| 6 | Server Components | páginas em `app/(site)/` |
+| 7 | Busca de dados | `lib/github.ts`, `lib/supabase.ts`, `lib/metrics.ts` |
+| 8 | Cache | `lib/github.ts`, Ranking |
+| 9 | Server Actions | `lib/actions.ts` |
+| 10 | API Routes | `app/api/wrapped/...` |
+
+## Anotações para o vídeo (preencher durante o desenvolvimento)
+
+- Primeira impressão:
+- Pontos positivos (com exemplo do código):
+- Pontos negativos (cache, Server × Client, erros, documentação, deploy):
+- Comparação com React puro ou outro framework:
+- Veredito:
