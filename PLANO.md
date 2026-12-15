@@ -107,16 +107,33 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 - `app/layout.tsx` com `metadata` e fontes via `next/font`
 - `app/(site)/[usuario]/layout.tsx` que recebe o slot `{modal}`
-- `app/(site)/[usuario]/[tela]/layout.tsx` com o esqueleto do player (a barra de progresso fica aqui, para não remontar entre telas)
+- `app/(site)/[usuario]/(player)/layout.tsx` com o esqueleto do player (acima de `[tela]`, onde fica a barra de progresso para não remontar entre telas; a pasta `[tela]/` vai dentro de `(player)/`)
 - Variáveis CSS globais portadas do protótipo (`--bg`, `--fg`, `--ac`, `--a`, `--b`, fontes) em `globals.css`
 - Fonte monoespaçada carregada com `next/font` (por exemplo, JetBrains Mono ou Geist Mono), já que o requisito pede `next/font`; a fonte principal pode continuar Trebuchet MS/system-ui ou ser trocada
 - Módulo de estilo da moldura 9:16 (`container-type: size`, unidades `cqw`) e das animações (`in`, `pop`, `dr`, `fl`) em CSS Modules
 - Atenção: seletores de elemento puro (como `button`, `input`, `svg` do protótipo) não funcionam isolados em CSS Modules; use classes ou `:global` com cuidado
 
-**Arquivos:** `app/layout.tsx`, `app/globals.css`, `[usuario]/layout.tsx`, `[tela]/layout.tsx`
+**Arquivos:** `app/layout.tsx`, `app/globals.css`, `[usuario]/layout.tsx`, `(player)/layout.tsx` (movendo `[tela]/` para dentro de `(player)/`)
+
 **Pronto quando:** trocar de tela não reinicia o layout do player, e o título da aba vem do `metadata`.
 **Commit:** `feat: layouts raiz e do player, tokens visuais`
-**Aprendi:** _(preencher)_
+
+**O que fiz:**
+- Analisei o funcionamento do arquivo layout.tsx da rota dinâmica [usuario].
+- Identifiquei a função das propriedades children e modal.
+- Relacionei o layout com a página principal e com o modal interceptado de compartilhamento.
+- Verifiquei os usos dos arquivos default.tsx, (.)compartilhar/page.tsx e compartilhar/page.tsx.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Função do layout | O `layout da rota usuário` envolve todas as páginas relacionadas ao usuário. |
+| Propriedade `children` | Representa o conteúdo da página principal da URL atual. |
+| Rota paralela `@modal` | Permite renderizar um modal independente da página principal. |
+| Arquivo `default.tsx` | Serve como alternativa quando não existe uma página específica correspondente ao modal. |
+| Retorno `null` | Impede que um modal padrão seja exibido. |
+| Navegação interna | Pode mostrar a página de compartilhamento dentro de um modal sobre a capa. |
+| Acesso direto à URL | Exibe a página de compartilhamento normalmente, como uma página completa. |
 
 ## Etapa 3 — Busca de dados e Server Components (recursos 6 e 7)
 
@@ -156,7 +173,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - O layout aplica a paleta do Wrapped como variáveis CSS (`style` no contêiner)
 - Resumo mostra os destaques e a contagem de reações (valor provisório até a etapa 11)
 
-**Arquivos:** `[usuario]/page.tsx`, `[usuario]/[tela]/page.tsx`, componentes de cada tela
+**Arquivos:** `[usuario]/page.tsx`, `[usuario]/(player)/[tela]/page.tsx`, componentes de cada tela
 **Pronto quando:** as 5 telas abrem na ordem, cada uma com a paleta do seu Wrapped.
 **Commit:** `feat: capa e telas da retrospectiva`
 **Aprendi:** _(preencher)_
@@ -168,10 +185,10 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Client Component do player: barra de progresso, avanço automático, clique e setas do teclado (esquerda e direita)
 - `useRouter` para avançar e voltar; `<Link>` entre telas
 - Tempo por tela como constante em um único lugar (6 segundos, como no protótipo; o enunciado deixa o valor em aberto)
-- No protótipo tudo é uma página só com estado global; no Next.js, o player (barra, timer, setas) vive no layout do player como Client Component e cada tela é uma rota Server Component. A barra de progresso precisa saber a tela atual (`usePathname` ou parâmetro) sem remontar
+- No protótipo tudo é uma página só com estado global; no Next.js, o player (barra, timer, setas) vive em `(player)/layout.tsx` como Client Component e cada tela é uma rota Server Component. Como o layout está acima de `[tela]`, a barra de progresso descobre a tela atual via `useParams()` ou `usePathname()` sem remontar
 - Limpar timers e listeners ao sair da tela
 
-**Arquivos:** componente do player, `[tela]/layout.tsx`
+**Arquivos:** componente do player, `(player)/layout.tsx`
 **Pronto quando:** a barra avança sozinha, as setas funcionam e na última tela o player para.
 **Commit:** `feat: player de stories com navegação`
 **Aprendi:** _(preencher)_
@@ -181,7 +198,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - `loading.tsx` nas telas da retrospectiva
 - Ao menos dois `<Suspense>` independentes na Home ou no Ranking (por exemplo, "mais vistos" e "mais reagidos")
 
-**Arquivos:** `[tela]/loading.tsx`, `page.tsx` da Home ou do Ranking
+**Arquivos:** `(player)/[tela]/loading.tsx`, `page.tsx` da Home ou do Ranking
 **Pronto quando:** com a rede limitada nas ferramentas do navegador, o esqueleto aparece primeiro e cada bloco da Home entra no seu tempo.
 **Commit:** `feat: loading e streaming`
 **Aprendi:** _(preencher)_
@@ -192,7 +209,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - `error.tsx` em `[tela]` com botão "Tentar de novo" (`reset`)
 - Testar os dois: usuário inexistente (404) e limite da API (simular com token inválido ou muitas chamadas)
 
-**Arquivos:** `[usuario]/not-found.tsx`, `[tela]/error.tsx`
+**Arquivos:** `[usuario]/not-found.tsx`, `(player)/[tela]/error.tsx`
 **Pronto quando:** um usuário que não existe mostra a página própria e uma falha da API mostra o botão de tentar de novo.
 **Commit:** `feat: tratamento de erros`
 **Aprendi:** _(preencher)_
@@ -259,9 +276,9 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 | # | Recurso | Arquivo(s) |
 | --- | --- | --- |
 | 1 | Roteamento | `app/(site)/...`, `@modal/(.)compartilhar/page.tsx` |
-| 2 | Layouts | `app/layout.tsx`, `[tela]/layout.tsx` |
+| 2 | Layouts | `app/layout.tsx`, `(player)/layout.tsx` |
 | 3 | Navegação | componente do player |
-| 4 | Loading e Streaming | `[tela]/loading.tsx`, Home/Ranking |
+| 4 | Loading e Streaming | `(player)/[tela]/loading.tsx`, Home/Ranking |
 | 5 | Erros | `not-found.tsx`, `error.tsx` |
 | 6 | Server Components | páginas em `app/(site)/` |
 | 7 | Busca de dados | `lib/github.ts`, `lib/supabase.ts`, `lib/metrics.ts` |
