@@ -147,8 +147,22 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `lib/github.ts`, `lib/metrics.ts`, `lib/supabase.ts`
 **Pronto quando:** uma página provisória mostra as métricas de um usuário real e o token não aparece no navegador (conferir nas ferramentas do navegador).
-**Commit:** `feat: busca de dados e cálculo de métricas`
-**Aprendi:** _(preencher)_
+**Commit:** `feat: adiciona busca de dados e cálculo de métricas`
+
+**O que foi feito:**
+- Foram criadas funções no servidor para buscar usuário, repositórios e eventos públicos da API do GitHub usando o token por `Authorization: Bearer`.
+- O cálculo das métricas foi separado em um módulo próprio e foi adicionada uma página provisória Server Component para testar os dados reais.
+- Foi criado o cliente do Supabase sem cookies e foi implementada leitura e gravação por `upsert` com `username + year`.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Server Components | Permitem buscar dados e acessar variáveis secretas no servidor, sem enviar o token ou a chave do banco ao navegador. |
+| API do GitHub | A resposta foi dividida em usuário, repositórios e eventos; os dados públicos e o limite de 300 eventos exigem tratamento específico. |
+| Métricas | Linguagens são agrupadas por repositório, o repositório destaque considera estrelas e atualização, e o ritmo usa dia da semana e faixa de horário dos eventos. |
+| Tratamento de erros | O status 404 do GitHub é convertido em `notFound()` e os limites ou bloqueios 403/429 são lançados como erros do servidor. |
+| Supabase no servidor | O cliente é criado com a chave secreta, sem sessão ou cookies, e é usado apenas por módulos server-side. |
+| Upsert | Não é necessário verificar manualmente se o Wrapped existe: o `upsert` insere quando não há conflito e atualiza a linha existente em `username + year`. |
 
 ## Etapa 4 — Server Action `gerarWrapped` e paletas aleatórias (recurso 9, parte 1 + bônus)
 
