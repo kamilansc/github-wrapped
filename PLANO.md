@@ -86,7 +86,20 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 **Arquivos:** `app/(site)/page.tsx`, `app/(site)/ranking/page.tsx`, `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/[tela]/page.tsx`
 **Pronto quando:** todas as URLs abrem uma página provisória, inclusive `/torvalds/numeros`.
 **Commit:** `feat: estrutura de rotas`
-**Aprendi:** _(preencher)_
+
+**O que fiz:**
+- Organizei as rotas da aplicação dentro do route group app/(site) e removi o app/page.tsx padrão.
+- Criei as páginas provisórias das rotas estáticas (/ e /ranking) e das rotas dinâmicas (/[usuario] e /[usuario]/[tela]).
+- Estruturei a rota de compartilhamento completa ([usuario]/compartilhar/page.tsx) junto com o @modal (default.tsx e (.)compartilhar/page.tsx).
+- Chequei com o build e testei todas as URLs que responderam com o conteúdo de forma esperada, inclusive /torvalds/numeros.
+
+**Aprendi:**
+| Tema | Aprendizado |
+| --- | --- |
+| Roteamento por pastas e (site) - App Router | Sistema da pasta app/ que transforma pastas em URLs e integra páginas, layouts, cliente e servidor em um só lugar. |
+| Rotas dinâmicas | Nomes de pastas entre colchetes ([usuario], [tela]) representam as rotas dinâmicas, as quais capturam valores variáveis da URL. A função principal de uma rota dinâmica recebe o _params_ como _Promise_ e tem suas props tipadas com PageProps seguindo a documentação do Next.js 16. |
+| cacheComponents e <Suspense> | Com `cacheComponents: true`, os elementos estáticos são pré-renderizados no build e Next.js exige `<Suspense>` em volta do componente dinâmico que lê `await params` na requisição. |
+| @modal, (.)compartilhar e default.tsx | @modal cria um espaço paralelo sem mudar a URL; (.)compartilhar intercepta cliques internos para abrir como modal, enquanto compartilhar/page.tsx atende acesso direto/F5; default.tsx (null) evita erro quando o modal está fechado (e o modal só aparece quando {modal} estiver conectado no layout.tsx na Etapa 2). |
 
 ## Etapa 2 — Sistema de Layouts e identidade visual (recurso 2)
 
