@@ -33,6 +33,7 @@
 }
 
 .progressTrack {
+  display: block;
   height: 0.9cqw;
   min-height: 3px;
   overflow: hidden;
@@ -46,6 +47,25 @@
   height: 100%;
   border-radius: inherit;
   background: var(--fg);
+}
+
+.progressComplete {
+  width: 100%;
+}
+
+.progressActive {
+  animation-name: fillProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fillProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }
 
 .screen {

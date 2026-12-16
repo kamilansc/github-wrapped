@@ -228,13 +228,27 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Client Component do player: barra de progresso, avanço automático, clique e setas do teclado (esquerda e direita)
 - `useRouter` para avançar e voltar; `<Link>` entre telas
 - Tempo por tela como constante em um único lugar (6 segundos, como no protótipo; o enunciado deixa o valor em aberto)
-- No protótipo tudo é uma página só com estado global; no Next.js, o player (barra, timer, setas) vive em `(player)/layout.tsx` como Client Component e cada tela é uma rota Server Component. Como o layout está acima de `[tela]`, a barra de progresso descobre a tela atual via `useParams()` ou `usePathname()` sem remontar
+- No protótipo tudo é uma página só com estado global; no Next.js, `PlayerClient.tsx` concentra barra, timer e controles como Client Component, renderizado pelo `(player)/layout.tsx`, que permanece Server Component. Cada tela continua sendo uma rota Server Component. Como o layout está acima de `[tela]`, o player identifica a tela atual com `useParams()` sem remontar
 - Limpar timers e listeners ao sair da tela
 
-**Arquivos:** componente do player, `(player)/layout.tsx`
+**Arquivos:** `(player)/PlayerClient.tsx`, `(player)/telas.ts`, `(player)/layout.tsx`, `(player)/player.module.css`, `(player)/[tela]/page.tsx`, `(player)/[tela]/TelasWrapped.tsx`
 **Pronto quando:** a barra avança sozinha, as setas funcionam e na última tela o player para.
 **Commit:** `feat: player de stories com navegação`
-**Aprendi:** _(preencher)_
+
+**O que foi feito:**
+- Criado `PlayerClient.tsx` para controlar o avanço automático de 6 segundos, a barra de progresso, os cliques/toques e as setas esquerda/direita. O avanço para na última tela e voltar na primeira não navega.
+- Integrada a navegação com `useRouter` para os controles e `<Link>` para permitir pular diretamente pelas etapas da barra.
+- Mantidas as telas como Server Components. A lista de slugs foi extraída para `telas.ts` para ser compartilhada pelo player e pela validação das rotas.
+- O layout Server Component envolve o player em `<Suspense>` para atender ao `useParams` com `cacheComponents`; timer e listener de teclado são limpos quando deixam de ser necessários.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Client e Server Components | Layouts e páginas são Server Components por padrão. O player usa `'use client'` porque precisa de hooks, eventos do navegador e timer; as telas e a busca de dados continuam no servidor. |
+| `useRouter` e `<Link>` | `useRouter` permite navegar por código, como no avanço automático e nas setas. `<Link>` é adequado para destinos conhecidos, como cada etapa da barra de progresso. |
+| `useParams` | Lê os valores dos segmentos dinâmicos da URL, como `usuario` e `tela`. O layout persistente usa `tela` para atualizar a barra sem remontar. |
+| `cacheComponents` e `<Suspense>` | Parâmetros dinâmicos arbitrários não são conhecidos no build; `useParams` pode suspender durante a prerenderização. `<Suspense>` fornece o fallback enquanto o Next prepara essa parte, não porque os parâmetros demorem a chegar à URL. |
+| Efeitos e limpeza | `useEffect` configura o timer e o listener de teclado; a função de limpeza cancela o timer e remove o listener ao trocar de tela ou sair. |
 
 ## Etapa 7 — Loading e Streaming (recurso 4)
 

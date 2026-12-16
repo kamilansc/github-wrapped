@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
-import { isTelaSlug, TelasWrapped } from "./TelasWrapped";
+import { isTelaSlug } from "../telas";
+import { TelasWrapped } from "./TelasWrapped";
 
 async function ConteudoTela({
   params,
