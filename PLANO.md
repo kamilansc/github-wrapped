@@ -257,7 +257,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `(player)/[tela]/loading.tsx`, `page.tsx` da Home ou do Ranking
 **Pronto quando:** com a rede limitada nas ferramentas do navegador, o esqueleto aparece primeiro e cada bloco da Home entra no seu tempo.
-**Commit:** `feat: adiciona tela de loading e streaming na tela inicial do site.`
+**Commit:** `feat: adiciona loading às telas da retrospectiva do wrapped e streaming à tela Home do site.`
 
 **O que foi feito:**
 - Adicionado `loading.tsx` nas telas do Wrapped para apresentar um skeleton dentro do player enquanto o conteúdo da rota é preparado.
