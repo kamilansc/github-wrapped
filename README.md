@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub Wrapped
 
-## Getting Started
+Aplicação Next.js que gera uma retrospectiva anual com dados públicos do GitHub, salva o Wrapped no Supabase e apresenta as métricas em telas navegáveis.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 20.9.0 ou superior
+- npm
+- Projeto no Supabase com o schema da aplicação
+- Token da API do GitHub
+
+## Executar localmente
+
+1. Instale as dependências na raiz do projeto:
+
+   ```bash
+   npm install
+   ```
+
+2. Crie um arquivo `.env.local` na raiz e configure as variáveis:
+
+   ```env
+   GITHUB_TOKEN=seu_token_do_github
+   SUPABASE_URL=https://seu-projeto.supabase.co
+   SUPABASE_SECRET_KEY=sua_chave_secreta_do_supabase
+   ```
+
+   `GITHUB_TOKEN` autentica as consultas à API do GitHub. `SUPABASE_URL` e `SUPABASE_SECRET_KEY` conectam o servidor ao banco. A chave secreta do Supabase e o token do GitHub são usados apenas no servidor: não os renomeie com o prefixo `NEXT_PUBLIC_` nem os compartilhe ou envie ao repositório.
+
+3. No SQL Editor do seu projeto Supabase, execute [`supabase/schema.sql`](./supabase/schema.sql) para criar as tabelas, políticas de leitura e a função de contagem de visualizações.
+
+4. Inicie o servidor de desenvolvimento:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Acesse [http://localhost:3000](http://localhost:3000), informe um nome de usuário do GitHub e gere o Wrapped.
+
+Para validar a versão de produção localmente:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O arquivo `.env.local` é ignorado pelo Git. Configure as mesmas variáveis de ambiente no provedor de deploy antes de publicar a aplicação.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Requisito → arquivos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| # | Recurso | Arquivo(s) |
+| --- | --- | --- |
+| 1 | Roteamento | `app/(site)/page.tsx`, `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/(player)/[tela]/page.tsx`, `app/(site)/[usuario]/compartilhar/page.tsx`, `app/(site)/[usuario]/@modal/(.)compartilhar/page.tsx` |
+| 2 | Layouts | `app/layout.tsx`, `app/(site)/[usuario]/layout.tsx`, `app/(site)/[usuario]/(player)/layout.tsx` |
+| 3 | Navegação | `app/(site)/[usuario]/(player)/PlayerClient.tsx`, `app/(site)/[usuario]/(player)/telas.ts` |
+| 4 | Loading e streaming | `app/(site)/[usuario]/(player)/[tela]/loading.tsx`, `app/(site)/page.tsx` |
+| 5 | Erros | `app/(site)/[usuario]/not-found.tsx`, `app/(site)/[usuario]/(player)/[tela]/error.tsx` |
+| 6 | Server Components | `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/(player)/[tela]/page.tsx`, `app/(site)/ranking/page.tsx` |
+| 7 | Busca e cálculo de dados | `lib/github.ts`, `lib/metrics.ts`, `lib/supabase.ts` |
+| 8 | Cache | `lib/github.ts`, `lib/supabase.ts`, `lib/actions.ts`, `app/(site)/page.tsx` |
+| 9 | Server Actions | `lib/actions.ts`, `app/GerarWrappedForm.tsx`, `app/(site)/[usuario]/(player)/AtualizarWrapped.tsx`, `app/(site)/[usuario]/(player)/[tela]/ReacoesWrapped.tsx` |
+| 10 | API Routes | `app/api/wrapped/[usuario]/route.ts`, `app/api/wrapped/[usuario]/view/route.ts` |

@@ -383,7 +383,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Página completa e modal com conteúdo compartilhado
 - link "Compartilhar" no resumo, cópia da URL pública e fechamento do modal ao navegar para a capa ou o resumo.
 
-**Commit:** `feat: adiciona rota interceptada do compartilhar`
+**Commit:** `feat: adiciona opção de compartilhamento e rota interceptada do compartilhar`
 
 **Aprendi:**
 
@@ -399,8 +399,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Gravar o vídeo no YouTube (público ou não listado) com a avaliação crítica do Next.js, seguindo o roteiro do enunciado
 - Entregar no Classroom: link do repositório, do app e do vídeo
 
-**Commit:** `docs: README e plano final`
-**Aprendi:** _(preencher)_
+**Commit:** `docs: personaliza README do repositório e finaliza preenchimento do plano de desenvolvimento utilizado.`
 
 ---
 
@@ -418,11 +417,3 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 | 8 | Cache | `lib/github.ts`, Ranking |
 | 9 | Server Actions | `lib/actions.ts` |
 | 10 | API Routes | `app/api/wrapped/...` |
-
-## Anotações para o vídeo (preencher durante o desenvolvimento)
-
-- Primeira impressão:
-- Pontos positivos (com exemplo do código):
-- Pontos negativos (cache, Server × Client, erros, documentação, deploy):
-- Comparação com React puro ou outro framework:
-- Veredito:
