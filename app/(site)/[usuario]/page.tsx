@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
+import RegistrarVisualizacao from "./RegistrarVisualizacao";
 import styles from "./wrapped.module.css";
 
 async function ConteudoCapa({
@@ -17,6 +18,7 @@ async function ConteudoCapa({
 
   return (
     <main className={styles.coverPage}>
+      <RegistrarVisualizacao usuario={usuario} />
       <section className={styles.coverCard}>
         <p className={styles.coverKicker}>Sua retrospectiva do GitHub</p>
         <div className={styles.avatar}>

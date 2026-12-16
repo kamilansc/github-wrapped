@@ -307,7 +307,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `lib/github.ts`, funções do Ranking, `lib/actions.ts`
 **Pronto quando:** a segunda abertura de um Wrapped não chama o GitHub, e "Atualizar" mostra os dados novos.
-**Commit:** `feat: cache com tags e atualização`
+**Commit:** `feat: adiciona mecanismo de cache com tags e atualização nas chamadas da api do GitHub e nas operações de buscar wrappeds mais vistos e wrappeds recentes.`
 
 **O que foi feito:**
 - As funções `getUser`, `getRepos` e `getEvents` passaram a usar cache com a tag `github-${username}`. A geração normal aproveita esse cache e não invalida a tag do GitHub.
@@ -332,7 +332,20 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 **Arquivos:** `app/api/wrapped/[usuario]/route.ts`, `app/api/wrapped/[usuario]/view/route.ts`
 **Pronto quando:** o GET devolve o JSON (e 404 para quem não existe) e o contador `views` sobe no banco.
 **Commit:** `feat: API Routes de consulta e visualização`
-**Aprendi:** _(preencher)_
+
+**O que foi feito:**
+- Criadas as rotas GET e POST, usando `getWrapped` para localizar o Wrapped do ano corrente e respostas de erro sem detalhes internos.
+- O POST chama a função `increment_views` com o ID do Wrapped encontrado.
+- A capa inclui um componente cliente mínimo que registra a visualização sem atrasar a renderização e evita chamadas duplicadas do Strict Mode.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Route Handlers no App Router | Os arquivos `route.ts` expõem métodos HTTP e recebem parâmetros dinâmicos de forma assíncrona; `Response.json` permite responder com JSON e status HTTP explícitos. |
+| Reutilização do acesso ao Supabase | Reaproveitar `getWrapped` mantém a consulta alinhada à página e ao ano corrente; a função `increment_views` recebe o ID do registro para atualizar o Wrapped correto. |
+| Server e Client Components | Um componente cliente pequeno pode cuidar do efeito de visualização sem transformar a página da capa em Client Component nem bloquear sua renderização. |
+| Efeitos e React Strict Mode | Uma referência (`useRef`) registra o usuário já processado e impede que a repetição do efeito de desenvolvimento dispare a mesma visualização duas vezes. |
+| Erros em endpoints | Respostas de erro podem informar o status adequado sem enviar detalhes internos do Supabase ao cliente, mantendo os detalhes apenas nos logs do servidor. |
 
 ## Etapa 11 — Reações e Ranking (recurso 9, parte 2)
 
