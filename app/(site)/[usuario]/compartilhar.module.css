@@ -132,6 +132,12 @@
   color: var(--fg);
 }
 
+.copyButton {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .shareSecondary,
 .modalClose {
   border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import type { WrappedMetrics } from "@/lib/metrics";
 import type { TelaSlug } from "../telas";
 import styles from "../../wrapped.module.css";
+import shareStyles from "../../compartilhar.module.css";
 import { AtualizarWrapped } from "../AtualizarWrapped";
 import { ReacoesWrapped } from "./ReacoesWrapped";
 import type { ReactionCounts } from "@/lib/supabase";
@@ -323,6 +325,12 @@ function TelaResumo({
           </p>
         </div>
         <ReacoesWrapped counts={reactionCounts} wrappedId={wrappedId} />
+        <Link
+          className={shareStyles.sharePrimary}
+          href={`/${encodeURIComponent(username)}/compartilhar`}
+        >
+          Compartilhar
+        </Link>
       </div>
       <AtualizarWrapped username={username} />
     </section>

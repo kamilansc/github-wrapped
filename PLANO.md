@@ -379,9 +379,17 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Link "Compartilhar" no resumo; botão de copiar o link público
 - Conferir: clicando abre modal; abrindo a URL direto mostra a página completa
 
-**Pronto quando:** os dois comportamentos funcionam.
-**Commit:** `feat: intercepting route do compartilhar`
-**Aprendi:** _(preencher)_
+**O que foi feito:** 
+- Página completa e modal com conteúdo compartilhado
+- link "Compartilhar" no resumo, cópia da URL pública e fechamento do modal ao navegar para a capa ou o resumo.
+
+**Commit:** `feat: adiciona rota interceptada do compartilhar`
+
+**Aprendi:**
+
+| Tema | Aprendizado |
+| --- | --- |
+| Rotas interceptadas e slots paralelos | O slot do modal precisa corresponder às rotas de destino e retornar `null` para fechá-lo em navegações internas; `default.tsx` cobre acessos diretos e recarregamentos. |
 
 ## Etapa 13 — Fechamento: README, deploy e vídeo
 
