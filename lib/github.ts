@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { cacheLife, cacheTag } from "next/cache";
 
 const GITHUB_API = "https://api.github.com";
 
@@ -79,16 +80,28 @@ async function githubFetch<T>(path: string): Promise<T> {
 }
 
 export async function getUser(username: string): Promise<GitHubUser> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("github-" + username);
+
   return githubFetch<GitHubUser>(`/users/${encodeURIComponent(username)}`);
 }
 
 export async function getRepos(username: string): Promise<GitHubRepo[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("github-" + username);
+
   return githubFetch<GitHubRepo[]>(
     `/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&direction=desc`,
   );
 }
 
 export async function getEvents(username: string): Promise<GitHubEvent[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("github-" + username);
+
   const events: GitHubEvent[] = [];
 
   for (let page = 1; page <= 3 && events.length < 300; page += 1) {

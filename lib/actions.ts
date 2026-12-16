@@ -68,5 +68,65 @@ export async function gerarWrapped(
   }
 
   updateTag(`wrapped-${username}`);
+  updateTag("ranking-views");
+  updateTag("ranking-recent");
   redirect(`/${username}`);
+}
+
+export async function atualizarWrapped(
+  _previousState: GenerateWrappedState,
+  formData: FormData,
+): Promise<GenerateWrappedState> {
+  const rawUsername = normalizeUsername(formData.get("username"));
+  const username = rawUsername.toLowerCase();
+
+  if (!isValidGitHubUsername(rawUsername)) {
+    return { message: "Não foi possível identificar um usuário válido." };
+  }
+
+  const year = new Date().getUTCFullYear();
+
+  try {
+    updateTag(`github-${username}`);
+
+    const [user, repos, events, existingWrapped] = await Promise.all([
+      getUser(username),
+      getRepos(username),
+      getEvents(username),
+      getWrapped(username, year),
+    ]);
+
+    if (!existingWrapped) {
+      return { message: "Não encontramos um Wrapped existente para atualizar." };
+    }
+
+    const metrics = calculateMetrics(user, repos, events, year);
+    await upsertWrapped(
+      username,
+      year,
+      metrics,
+      user.avatar_url,
+      existingWrapped.data.palette,
+    );
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "digest" in error &&
+      typeof error.digest === "string" &&
+      error.digest.startsWith("NEXT_NOT_FOUND")
+    ) {
+      return { message: "Usuário do GitHub não encontrado." };
+    }
+
+    return {
+      message:
+        "Não foi possível atualizar o Wrapped. Tente novamente mais tarde.",
+    };
+  }
+
+  updateTag(`wrapped-${username}`);
+  updateTag("ranking-views");
+  updateTag("ranking-recent");
+  redirect(`/${username}/numeros`);
 }

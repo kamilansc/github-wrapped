@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife, cacheTag } from "next/cache";
 import { Suspense } from "react";
 import { GerarWrappedForm } from "@/app/GerarWrappedForm";
 import { getSupabaseServerClient, type WrappedRow } from "@/lib/supabase";
@@ -8,6 +9,10 @@ type ViewedWrapped = Pick<WrappedRow, "id" | "username" | "year" | "views">;
 type RecentWrapped = Pick<WrappedRow, "id" | "username" | "year">;
 
 async function WrappedMaisVistos() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("ranking-views");
+
   const supabase = getSupabaseServerClient();
   const { data, error } = await supabase
     .from("wrapped")
@@ -40,11 +45,15 @@ async function WrappedMaisVistos() {
 }
 
 async function WrappedRecentes() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("ranking-recent");
+
   const supabase = getSupabaseServerClient();
   const { data, error } = await supabase
     .from("wrapped")
     .select("id, username, year")
-    .order("created_at", { ascending: false })
+    .order("updated_at", { ascending: false })
     .limit(5);
 
   if (error) throw error;

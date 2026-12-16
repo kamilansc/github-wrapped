@@ -74,6 +74,7 @@ export async function upsertWrapped(
         username,
         year,
         data,
+        updated_at: new Date().toISOString(),
       },
       { onConflict: "username,year" },
     )

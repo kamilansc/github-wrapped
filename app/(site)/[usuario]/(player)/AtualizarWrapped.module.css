@@ -1,0 +1,41 @@
+.updateForm {
+  display: grid;
+  justify-items: center;
+  gap: 2cqw;
+}
+
+.updateButton {
+  min-width: 12rem;
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ac);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.updateButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.updateButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.updateMessage {
+  margin: 0;
+  color: var(--fg);
+  font-size: clamp(0.75rem, 3cqw, 1rem);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .updateButton {
+    transition: none;
+  }
+}

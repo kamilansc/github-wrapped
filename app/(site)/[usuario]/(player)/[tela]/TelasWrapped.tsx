@@ -1,6 +1,7 @@
 import type { WrappedMetrics } from "@/lib/metrics";
 import type { TelaSlug } from "../telas";
 import styles from "../../wrapped.module.css";
+import { AtualizarWrapped } from "../AtualizarWrapped";
 
 type Props = {
   metrics: WrappedMetrics;
@@ -164,6 +165,7 @@ function TelaResumo({
         </p>
         <p className={styles.reactionsPlaceholder}>Reações: em breve</p>
       </div>
+      <AtualizarWrapped username={username} />
     </section>
   );
 }

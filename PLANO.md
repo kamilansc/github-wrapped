@@ -280,7 +280,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `[usuario]/not-found.tsx`, `[usuario]/layout.tsx`, `(player)/[tela]/error.tsx`, `[usuario]/compartilhar/page.tsx`, `[usuario]/@modal/(.)compartilhar/page.tsx`
 **Pronto quando:** um Wrapped inexistente mostra a página 404 própria; um erro inesperado ao renderizar uma tela mostra o fallback com botão de nova tentativa.
-**Commit:** `feat: tratamento de erros`
+**Commit:** `feat: adiciona tratamento de erros às telas referente ao usuario.`
 
 **O que foi feito:**
 - Criada a página 404 específica do segmento `[usuario]`, com link para voltar à Home.
@@ -308,7 +308,20 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 **Arquivos:** `lib/github.ts`, funções do Ranking, `lib/actions.ts`
 **Pronto quando:** a segunda abertura de um Wrapped não chama o GitHub, e "Atualizar" mostra os dados novos.
 **Commit:** `feat: cache com tags e atualização`
-**Aprendi:** _(preencher)_
+
+**O que foi feito:**
+- As funções `getUser`, `getRepos` e `getEvents` passaram a usar cache com a tag `github-${username}`. A geração normal aproveita esse cache e não invalida a tag do GitHub.
+- Criada a Server Action `atualizarWrapped`: invalida o cache do GitHub antes de buscar novamente usuário, repositórios e eventos, recalcula as métricas e atualiza o Wrapped existente pelo `upsertWrapped`, preservando sua paleta.
+- Após a persistência, a action invalida as tags do Wrapped e dos rankings e redireciona para `/${username}/numeros`. Em caso de erro, mantém o usuário na tela final e apresenta uma mensagem.
+- Adicionado o botão "Atualizar" somente após o conteúdo da última tela, com indicação de carregamento e bloqueio de cliques repetidos.
+- ESLint e build executados com sucesso.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Tags de cache e `updateTag` | `updateTag` expira imediatamente os dados associados à tag e pode ser usado em uma Server Action para que a próxima leitura busque dados novos. A geração normal não precisa invalidar a tag do GitHub quando deve aproveitar o cache. |
+| Persistência e invalidação | Invalidar as tags do Wrapped e dos rankings somente depois de `upsertWrapped` evita anunciar dados novos no cache quando a gravação falha. Reutilizar o `upsert` também preserva a estrutura e a paleta já salvas. |
+| Redirecionamento em Server Actions | Redirecionar para a primeira tela após atualizar reinicia a navegação do player e carrega os dados persistidos, sem precisar manter a tela atual nem chamar `router.refresh()`. |
 
 ## Etapa 10 — API Routes (recurso 10)
 
