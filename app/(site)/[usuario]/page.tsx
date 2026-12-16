@@ -1,53 +1,47 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getEvents, getRepos, getUser } from "@/lib/github";
-import { calculateMetrics } from "@/lib/metrics";
-import { upsertWrapped } from "@/lib/supabase";
+import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
+import styles from "./wrapped.module.css";
 
 async function ConteudoCapa({
   params,
-}: {
-  params: Promise<{ usuario: string }>;
-}) {
+}: Pick<PageProps<"/[usuario]">, "params">) {
   const { usuario } = await params;
   const year = await getCurrentYear();
-  const [user, repos, events] = await Promise.all([
-    getUser(usuario),
-    getRepos(usuario),
-    getEvents(usuario),
-  ]);
-  const metrics = calculateMetrics(user, repos, events, year);
-  await upsertWrapped(usuario, year, metrics);
+  const wrapped = await getWrapped(usuario.toLowerCase(), year);
+
+  if (!wrapped) notFound();
 
   return (
-    <>
-      <h1>Métricas provisórias — {user.name ?? user.login}</h1>
-      <p>Ano: {metrics.year}</p>
-      <p>Commits estimados: {metrics.commits}</p>
-      <p>Pushes: {metrics.pushEvents}</p>
-      <p>Repositórios públicos: {metrics.publicRepos}</p>
-      <p>Seguidores: {metrics.followers}</p>
-      <p>Estrelas totais: {metrics.stars}</p>
-      <p>
-        Top linguagens:{" "}
-        {metrics.topLanguages
-          .map((language) => `${language.name} (${language.count})`)
-          .join(", ") || "sem dados"}
-      </p>
-      <p>
-        Destaque: {metrics.featuredRepo?.full_name ?? "sem repositórios"}
-      </p>
-      <p>
-        Ritmo: {metrics.rhythm.topDay}, preferencialmente à{" "}
-        {metrics.rhythm.topPeriod}
-      </p>
-      <p>
-        Eventos nos últimos 30 dias: {metrics.recent30Days.events}
-        {metrics.recent30Days.limited
-          ? " (lista limitada às últimas 300 entradas)"
-          : ""}
-      </p>
-    </>
+    <main className={styles.coverPage}>
+      <section className={styles.coverCard}>
+        <p className={styles.coverKicker}>Sua retrospectiva do GitHub</p>
+        <div className={styles.avatar}>
+          {wrapped.data.avatarUrl ? (
+            <Image
+              alt={`Avatar de ${usuario}`}
+              className={styles.avatarImage}
+              height={160}
+              priority
+              src={wrapped.data.avatarUrl}
+              width={160}
+            />
+          ) : (
+            <span aria-hidden="true" className={styles.avatarFallback}>
+              {usuario.slice(0, 1).toUpperCase()}
+            </span>
+          )}
+        </div>
+        <h1 className={styles.coverName}>{usuario}</h1>
+        <p className={styles.coverYear}>{wrapped.year}</p>
+        <Link className={styles.startLink} href={`/${usuario}/numeros`}>
+          Começar
+        </Link>
+      </section>
+    </main>
   );
 }
 
@@ -55,10 +49,8 @@ export default function PaginaUsuario({
   params,
 }: PageProps<"/[usuario]">) {
   return (
-    <main style={{ padding: "2rem" }}>
-      <Suspense fallback={<p>Carregando capa...</p>}>
-        <ConteudoCapa params={params} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p>Carregando capa...</p>}>
+      <ConteudoCapa params={params} />
+    </Suspense>
   );
 }

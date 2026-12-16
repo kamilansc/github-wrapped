@@ -176,7 +176,18 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 **Arquivos:** `lib/palettes.ts`, `lib/actions.ts`, `app/(site)/page.tsx`, componente do formulário
 **Pronto quando:** digitar um usuário cria a linha no Supabase, redireciona para a capa, e usuários diferentes recebem paletas diferentes.
 **Commit:** `feat: gerarWrapped com paleta aleatória`
-**Aprendi:** _(preencher)_
+
+**O que foi feito:**
+- Foi criado um conjunto de paletas e uma Server Action para validar o usuário, buscar suas métricas, escolher ou preservar uma paleta e salvar o Wrapped.
+- Foi criado um formulário Client Component com `useActionState`, exibindo estado pendente e mensagens de validação ou erro antes do redirecionamento à capa.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Server Actions | Permitem que um formulário execute trabalho seguro no servidor, envie erros esperados ao formulário e redirecione após a gravação. |
+| `useActionState` | Gerencia o estado da ação, como mensagem de retorno e indicador pendente, em um componente cliente separado da lógica server-side. |
+| Upsert com JSON | O upsert combina os dados existentes com novas métricas e mantém os campos anteriores, evitando substituir a paleta junto com uma atualização. |
+| Invalidação de cache | `updateTag` foi chamado na Server Action para marcar o Wrapped do usuário e preparar uma atualização imediata; a tag será consumida pelo cache nas etapas seguintes. |
 
 ## Etapa 5 — Capa e telas da retrospectiva (recurso 6, parte visual)
 

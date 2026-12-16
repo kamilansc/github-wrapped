@@ -1,24 +1,33 @@
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { getWrapped } from "@/lib/supabase";
+import { getCurrentYear } from "@/lib/year";
+import { isTelaSlug, TelasWrapped } from "./TelasWrapped";
 
 async function ConteudoTela({
   params,
-}: {
-  params: Promise<{ usuario: string; tela: string }>;
-}) {
+}: Pick<PageProps<"/[usuario]/[tela]">, "params">) {
   const { usuario, tela } = await params;
+  if (!isTelaSlug(tela)) notFound();
+
+  const wrapped = await getWrapped(
+    usuario.toLowerCase(),
+    await getCurrentYear(),
+  );
+  if (!wrapped) notFound();
+
+  const metrics = wrapped.data.metrics;
+  if (!metrics) {
+    throw new Error(`O Wrapped de ${usuario} não contém métricas salvas.`);
+  }
 
   return (
-    <>
-      <h1>
-        Tela {tela} — {usuario} (provisório)
-      </h1>
-      <p>Rota dinâmica `/[usuario]/[tela]`.</p>
-      <nav style={{ display: "flex", gap: "1rem", marginTop: "1rem" }}>
-        <Link href={`/${usuario}`}>Voltar à capa</Link>
-        <Link href={`/${usuario}/compartilhar`}>Compartilhar</Link>
-      </nav>
-    </>
+    <TelasWrapped
+      metrics={metrics}
+      tela={tela}
+      username={wrapped.username}
+      year={wrapped.year}
+    />
   );
 }
 
@@ -26,10 +35,8 @@ export default function PaginaTela({
   params,
 }: PageProps<"/[usuario]/[tela]">) {
   return (
-    <main style={{ padding: "2rem" }}>
-      <Suspense fallback={<p>Carregando tela...</p>}>
-        <ConteudoTela params={params} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p>Carregando tela...</p>}>
+      <ConteudoTela params={params} />
+    </Suspense>
   );
 }

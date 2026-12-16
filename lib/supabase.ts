@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { WrappedMetrics } from "@/lib/metrics";
+import type { Palette } from "@/lib/palettes";
 
 export type WrappedRow = {
   id: string;
@@ -7,6 +8,8 @@ export type WrappedRow = {
   year: number;
   data: {
     metrics?: WrappedMetrics;
+    palette?: Palette;
+    avatarUrl?: string;
   };
   views: number;
   created_at: string;
@@ -36,7 +39,8 @@ export async function getWrapped(
   year: number,
 ): Promise<WrappedRow | null> {
   const supabase = getSupabaseServerClient();
-  const { data, error } = await supabase
+
+  const { data: savedRow, error } = await supabase
     .from("wrapped")
     .select("*")
     .eq("username", username)
@@ -44,22 +48,32 @@ export async function getWrapped(
     .maybeSingle();
 
   if (error) throw error;
-  return data as WrappedRow | null;
+  return savedRow as WrappedRow | null;
 }
 
 export async function upsertWrapped(
   username: string,
   year: number,
   metrics: WrappedMetrics,
+  avatarUrl: string,
+  palette?: Palette,
 ): Promise<WrappedRow> {
   const supabase = getSupabaseServerClient();
-  const { data, error } = await supabase
+  const existingWrapped = await getWrapped(username, year);
+  const data = {
+    ...existingWrapped?.data,
+    metrics,
+    avatarUrl,
+    palette: palette ?? existingWrapped?.data.palette,
+  };
+
+  const { data: savedRow, error } = await supabase
     .from("wrapped")
     .upsert(
       {
         username,
         year,
-        data: { metrics },
+        data,
       },
       { onConflict: "username,year" },
     )
@@ -67,5 +81,5 @@ export async function upsertWrapped(
     .single();
 
   if (error) throw error;
-  return data as WrappedRow;
+  return savedRow as WrappedRow;
 }

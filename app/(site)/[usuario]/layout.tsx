@@ -1,11 +1,55 @@
-export default function UsuarioLayout({
+import { Suspense, type CSSProperties } from "react";
+import { notFound } from "next/navigation";
+import { getWrapped } from "@/lib/supabase";
+import { getCurrentYear } from "@/lib/year";
+
+type ThemeVariables = CSSProperties &
+  Record<
+    "--bg" | "--fg" | "--ac" | "--a" | "--b" | "--c1" | "--c2" | "--c3",
+    string
+  >;
+
+async function ConteudoLayout({
   children,
   modal,
+  params,
 }: LayoutProps<"/[usuario]">) {
+  const { usuario } = await params;
+  const wrapped = await getWrapped(
+    usuario.toLowerCase(),
+    await getCurrentYear(),
+  );
+
+  if (!wrapped) notFound();
+
+  const palette = wrapped.data.palette;
+  if (!palette) {
+    throw new Error(`O Wrapped de ${usuario} não contém uma paleta salva.`);
+  }
+
+  const themeStyle: ThemeVariables = {
+    "--bg": palette.bg,
+    "--fg": palette.fg,
+    "--ac": palette.accent,
+    "--a": palette.c1,
+    "--b": palette.c2,
+    "--c1": palette.c1,
+    "--c2": palette.c2,
+    "--c3": palette.c3,
+  };
+
   return (
-    <>
+    <div style={themeStyle}>
       {children}
       {modal}
-    </>
+    </div>
+  );
+}
+
+export default function UsuarioLayout(props: LayoutProps<"/[usuario]">) {
+  return (
+    <Suspense fallback={<p>Carregando Wrapped...</p>}>
+      <ConteudoLayout {...props} />
+    </Suspense>
   );
 }
