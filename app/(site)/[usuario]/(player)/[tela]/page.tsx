@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
 import { isTelaSlug } from "../telas";
@@ -35,9 +34,5 @@ async function ConteudoTela({
 export default function PaginaTela({
   params,
 }: PageProps<"/[usuario]/[tela]">) {
-  return (
-    <Suspense fallback={<p>Carregando tela...</p>}>
-      <ConteudoTela params={params} />
-    </Suspense>
-  );
+  return <ConteudoTela params={params} />;
 }

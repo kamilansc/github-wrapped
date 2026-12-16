@@ -236,7 +236,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 **Commit:** `feat: player de stories com navegação`
 
 **O que foi feito:**
-- Criado `PlayerClient.tsx` para controlar o avanço automático de 6 segundos, a barra de progresso, os cliques/toques e as setas esquerda/direita. O avanço para na última tela e voltar na primeira não navega.
+- Foi criado `PlayerClient.tsx` para controlar o avanço automático de 6 segundos, a barra de progresso, os cliques/toques e as setas do teclado. O avanço para na última tela e voltar na primeira não navega.
 - Integrada a navegação com `useRouter` para os controles e `<Link>` para permitir pular diretamente pelas etapas da barra.
 - Mantidas as telas como Server Components. A lista de slugs foi extraída para `telas.ts` para ser compartilhada pelo player e pela validação das rotas.
 - O layout Server Component envolve o player em `<Suspense>` para atender ao `useParams` com `cacheComponents`; timer e listener de teclado são limpos quando deixam de ser necessários.
@@ -257,8 +257,19 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `(player)/[tela]/loading.tsx`, `page.tsx` da Home ou do Ranking
 **Pronto quando:** com a rede limitada nas ferramentas do navegador, o esqueleto aparece primeiro e cada bloco da Home entra no seu tempo.
-**Commit:** `feat: loading e streaming`
-**Aprendi:** _(preencher)_
+**Commit:** `feat: adiciona tela de loading e streaming na tela inicial do site.`
+
+**O que foi feito:**
+- Adicionado `loading.tsx` nas telas do Wrapped para apresentar um skeleton dentro do player enquanto o conteúdo da rota é preparado.
+- A Home passou a buscar "Wrapped mais vistos" e "Wrapped recentes" em Server Components assíncronos, cada um com sua própria fronteira `<Suspense>` e fallback.
+- Os erros das consultas ao Supabase são lançados para não ocultar falhas de carregamento.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| `loading.tsx` | É uma convenção do App Router: o Next cria um limite `<Suspense>` para a página do segmento e usa esse componente como fallback enquanto ela está pendente. O layout do segmento não é envolvido por esse limite. |
+| `<Suspense>` e streaming | Quando um Server Component assíncrono ainda aguarda uma operação, o React pode enviar o fallback e transmitir o conteúdo quando estiver pronto. Limites irmãos, como os dos componentes de Wrapped mais vistos e Wrapped recentes, permitem que partes diferentes da página sejam resolvidas independentemente. |
+| `cacheComponents` | Dados dinâmicos não cacheados devem ficar sob um limite `<Suspense>`, para que a parte estática da página possa ser renderizada sem aguardar essas operações. |
 
 ## Etapa 8 — Tratamento de Erros (recurso 5)
 
