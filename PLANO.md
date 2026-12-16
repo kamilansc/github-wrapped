@@ -198,10 +198,28 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - O layout aplica a paleta do Wrapped como variáveis CSS (`style` no contêiner)
 - Resumo mostra os destaques e a contagem de reações (valor provisório até a etapa 11)
 
-**Arquivos:** `[usuario]/page.tsx`, `[usuario]/(player)/[tela]/page.tsx`, componentes de cada tela
+**Arquivos:** `lib/actions.ts`, `lib/supabase.ts`, `next.config.ts`, `[usuario]/layout.tsx`, `[usuario]/page.tsx`, `[usuario]/wrapped.module.css`, `[usuario]/(player)/[tela]/page.tsx`, `[usuario]/(player)/[tela]/TelasWrapped.tsx`
 **Pronto quando:** as 5 telas abrem na ordem, cada uma com a paleta do seu Wrapped.
-**Commit:** `feat: capa e telas da retrospectiva`
-**Aprendi:** _(preencher)_
+**Commit:** `feat: adiciona capa e telas da retrospectiva com estilização e utilização dos dados persistidos no supabase.`
+
+**O que foi feito:**
+- A geração passou a salvar o avatar recebido do GitHub em `data.avatarUrl`, separado de `data.metrics`, sem exigir mudança no schema do Supabase.
+- A capa lê o Wrapped do Supabase e mostra avatar, username, ano e o link "Começar", que abre a primeira tela.
+- O layout da rota do usuário aplica a paleta salva como variáveis CSS e mantém o slot do modal.
+- As cinco telas (`numeros`, `linguagens`, `destaque`, `ritmo` e `resumo`) leem as métricas salvas e são Server Components; seus estilos foram organizados em um CSS Module.
+- Slugs de tela inválidos e Wrapped ausente são tratados com `notFound()`. O resumo mantém as reações como conteúdo provisório.
+- `next/image` foi configurado para aceitar imagens apenas do host de avatares do GitHub.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Estrutura do JSON | `data.avatarUrl` guarda um dado do perfil, enquanto `data.metrics` fica reservado às métricas; como `data` é JSONB, não foi necessário criar uma coluna no banco. |
+| Server Components | A capa e as telas leem do Supabase no servidor, sem repetir a busca de métricas na API do GitHub a cada visualização. |
+| Rotas dinâmicas e `<Link>` | `[usuario]` e `[tela]` capturam partes variáveis da URL; o link "Começar" navega para a rota da primeira tela. |
+| Layouts e tema | O layout compartilhado aplica a paleta por variáveis CSS, e o layout do player mantém a moldura comum às telas. |
+| `params` e `<Suspense>` no Next.js 16 | `params` é assíncrono; com Cache Components, o acesso aos dados dinâmicos fica dentro de um limite `<Suspense>` com fallback. |
+| `notFound()` | A validação limita `[tela]` às cinco opções e mostra a resposta de não encontrado quando o Wrapped não existe. |
+| `next/image` | Imagens externas precisam de hosts autorizados em `remotePatterns`; a configuração limita o carregamento aos avatares do GitHub. |
 
 ## Etapa 6 — Sistema de Navegação e player (recurso 3)
 
