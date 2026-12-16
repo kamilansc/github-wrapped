@@ -5,9 +5,19 @@ import { redirect } from "next/navigation";
 import { getEvents, getRepos, getUser } from "@/lib/github";
 import { calculateMetrics } from "@/lib/metrics";
 import { getRandomPalette } from "@/lib/palettes";
-import { getWrapped, upsertWrapped } from "@/lib/supabase";
+import {
+  getSupabaseServerClient,
+  getWrapped,
+  isReactionKind,
+  upsertWrapped,
+} from "@/lib/supabase";
 
 export type GenerateWrappedState = {
+  message: string;
+};
+
+export type ReactionActionState = {
+  status: "idle" | "success" | "error";
   message: string;
 };
 
@@ -129,4 +139,50 @@ export async function atualizarWrapped(
   updateTag("ranking-views");
   updateTag("ranking-recent");
   redirect(`/${username}/numeros`);
+}
+
+export async function registrarReacao(
+  _previousState: ReactionActionState,
+  formData: FormData,
+): Promise<ReactionActionState> {
+  const wrappedId = formData.get("wrappedId");
+  const kind = formData.get("kind");
+
+  if (
+    typeof wrappedId !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      wrappedId,
+    )
+  ) {
+    return { status: "error", message: "Wrapped inválido." };
+  }
+
+  if (!isReactionKind(kind)) {
+    return { status: "error", message: "Tipo de reação inválido." };
+  }
+
+  try {
+    const { error } = await getSupabaseServerClient()
+      .from("reactions")
+      .insert({ wrapped_id: wrappedId, kind });
+
+    if (error) {
+      console.error("Erro ao registrar reação no Supabase:", error);
+      return {
+        status: "error",
+        message: "Não foi possível registrar sua reação. Tente novamente.",
+      };
+    }
+  } catch (error) {
+    console.error("Erro ao registrar reação no Supabase:", error);
+    return {
+      status: "error",
+      message: "Não foi possível registrar sua reação. Tente novamente.",
+    };
+  }
+
+  updateTag(`wrapped-${wrappedId}`);
+  updateTag("ranking-reactions");
+
+  return { status: "success", message: "Reação registrada!" };
 }

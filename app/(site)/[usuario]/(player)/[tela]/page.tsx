@@ -1,8 +1,18 @@
 import { notFound } from "next/navigation";
-import { getWrapped } from "@/lib/supabase";
+import {
+  getReactionCounts,
+  getWrapped,
+  type ReactionCounts,
+} from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
 import { isTelaSlug } from "../telas";
 import { TelasWrapped } from "./TelasWrapped";
+
+const EMPTY_REACTION_COUNTS: ReactionCounts = {
+  fogo: 0,
+  palmas: 0,
+  uau: 0,
+};
 
 async function ConteudoTela({
   params,
@@ -21,10 +31,17 @@ async function ConteudoTela({
     throw new Error(`O Wrapped de ${usuario} não contém métricas salvas.`);
   }
 
+  const reactionCounts =
+    tela === "resumo"
+      ? await getReactionCounts(wrapped.id)
+      : EMPTY_REACTION_COUNTS;
+
   return (
     <TelasWrapped
       metrics={metrics}
+      reactionCounts={reactionCounts}
       tela={tela}
+      wrappedId={wrapped.id}
       username={wrapped.username}
       year={wrapped.year}
     />
