@@ -1,36 +1,44 @@
 .updateForm {
   display: grid;
   justify-items: center;
-  gap: 2cqw;
+  gap: 1.5cqw;
 }
 
 .updateButton {
   min-width: 12rem;
-  padding: 0.9rem 1.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ac);
-  color: var(--bg);
+  min-height: 46px;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--ac) 34%, transparent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--ac) 30%, var(--bg));
+  color: var(--fg);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
-  transition: transform 160ms ease, filter 160ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .updateButton:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ac) 46%, transparent);
+  background: color-mix(in srgb, var(--ac) 38%, var(--bg));
+}
+
+.updateButton:active:not(:disabled) {
+  background: color-mix(in srgb, var(--ac) 44%, var(--bg));
 }
 
 .updateButton:disabled {
   cursor: wait;
-  opacity: 0.7;
+  opacity: 0.58;
 }
 
 .updateMessage {
   margin: 0;
   color: var(--fg);
   font-size: clamp(0.75rem, 3cqw, 1rem);
+  line-height: 1.4;
   text-align: center;
 }
 

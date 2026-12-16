@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { getWrapped, getSupabaseServerClient } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
 
@@ -25,6 +26,8 @@ export async function POST(
     });
 
     if (error) throw error;
+
+    revalidateTag("ranking-views", { expire: 0 });
 
     return Response.json({ success: true });
   } catch (error) {

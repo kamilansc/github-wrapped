@@ -20,7 +20,7 @@ async function ConteudoCapa({
     <main className={styles.coverPage}>
       <RegistrarVisualizacao usuario={usuario} />
       <section className={styles.coverCard}>
-        <p className={styles.coverKicker}>Sua retrospectiva do GitHub</p>
+        <p className={styles.coverKicker}>RETROSPECTIVA DO GITHUB</p>
         <div className={styles.avatar}>
           {wrapped.data.avatarUrl ? (
             <Image
@@ -37,10 +37,16 @@ async function ConteudoCapa({
             </span>
           )}
         </div>
-        <h1 className={styles.coverName}>{usuario}</h1>
+        <h1 className={styles.coverName}>@{usuario}</h1>
         <p className={styles.coverYear}>{wrapped.year}</p>
+        <p className={styles.coverMeta}>
+          git log --year={wrapped.year} --user={usuario}
+        </p>
         <Link className={styles.startLink} href={`/${usuario}/numeros`}>
           Começar
+        </Link>
+        <Link className={styles.homeLink} href="/">
+          Voltar à Home
         </Link>
       </section>
     </main>
@@ -51,7 +57,13 @@ export default function PaginaUsuario({
   params,
 }: PageProps<"/[usuario]">) {
   return (
-    <Suspense fallback={<p>Carregando capa...</p>}>
+    <Suspense
+      fallback={
+        <main className={styles.coverPage}>
+          <p className={styles.routeLoading}>Carregando capa...</p>
+        </main>
+      }
+    >
       <ConteudoCapa params={params} />
     </Suspense>
   );

@@ -331,7 +331,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `app/api/wrapped/[usuario]/route.ts`, `app/api/wrapped/[usuario]/view/route.ts`
 **Pronto quando:** o GET devolve o JSON (e 404 para quem não existe) e o contador `views` sobe no banco.
-**Commit:** `feat: API Routes de consulta e visualização`
+**Commit:** `feat(etapa 10): adiciona API Routes de consulta e visualização.`
 
 **O que foi feito:**
 - Criadas as rotas GET e POST, usando `getWrapped` para localizar o Wrapped do ano corrente e respostas de erro sem detalhes internos.
@@ -355,8 +355,23 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 
 **Arquivos:** `lib/actions.ts`, componente de reações, `ranking/page.tsx`
 **Pronto quando:** reagir grava no banco, atualiza a contagem e o Ranking reflete os dados.
-**Commit:** `feat: reações e ranking`
-**Aprendi:** _(preencher)_
+**Commit:** `feat(etapa 11): adiciona funcionalidades de reações e página de ranking individual.`
+
+**O que foi feito:**
+- Criada a Server Action `registrarReacao`, validando o UUID do Wrapped e o tipo da reação antes de inserir o registro no Supabase.
+- Adicionado o componente cliente `ReacoesWrapped`, com `useActionState`, estado de envio e três opções de reação: fogo, palmas e uau.
+- A tela de resumo passou a carregar e mostrar a contagem de reações, atualizada após o envio por meio da invalidação da tag do Wrapped.
+- Criadas as funções do ranking para consultar os Wrappeds mais vistos e mais reagidos, agregando as reações por tipo e ordenando os resultados.
+- A página `/ranking` passou a apresentar os dois rankings com contagens totais e detalhamento por tipo de reação.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Server Actions com `useActionState` | A ação recebe `FormData`, valida os dados no servidor e devolve um estado usado pelo componente cliente para indicar sucesso, erro ou envio pendente. |
+| Validação dos dados da ação | O tipo da reação é limitado pelo conjunto `fogo`, `palmas` e `uau`, evitando que valores fora da interface sejam inseridos no banco. |
+| Contagem e agregação no Supabase | As reações podem ser buscadas em páginas e agregadas em memória para calcular o total e a quantidade de cada tipo por Wrapped. |
+| Invalidação de cache | `updateTag` invalida a tag do Wrapped e o ranking de reações após uma nova inserção, mantendo a interface alinhada ao banco. |
+| Ranking composto | O ranking mais reagido usa o total de reações como critério principal e visualizações, nome e ano como desempates para resultados previsíveis. |
 
 ## Etapa 12 — Compartilhar como modal (fechamento do recurso 1)
 

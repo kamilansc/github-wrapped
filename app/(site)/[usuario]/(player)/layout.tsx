@@ -7,7 +7,7 @@ export default function PlayerLayout({ children }: { children: ReactNode }) {
     <Suspense
       fallback={
         <main className={styles.stage}>
-          <p>Carregando player...</p>
+          <p className={styles.loadingState}>Carregando player...</p>
         </main>
       }
     >

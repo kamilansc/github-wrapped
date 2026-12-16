@@ -1,0 +1,110 @@
+.form {
+  display: grid;
+  gap: 0.8rem;
+  padding: clamp(1.1rem, 3vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--fg) 13%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 82%, #11111d);
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
+}
+
+.label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.inputWrap {
+  min-width: 0;
+  min-height: 3.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--bg) 82%, black);
+  transition:
+    border-color 140ms ease;
+}
+
+.inputWrap:focus-within {
+  border-color: color-mix(in srgb, var(--ac) 58%, var(--fg));
+  outline: 1px solid color-mix(in srgb, var(--ac) 38%, transparent);
+  outline-offset: 2px;
+}
+
+.inputPrefix {
+  color: var(--ac);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.4rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--fg) 38%, transparent);
+}
+
+.input:focus-visible {
+  outline: 0;
+}
+
+.button {
+  min-height: 3.2rem;
+  justify-self: start;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--ac) 34%, transparent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--ac) 30%, var(--bg));
+  color: var(--fg);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ac) 46%, transparent);
+  background: color-mix(in srgb, var(--ac) 38%, var(--bg));
+}
+
+.button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--ac) 44%, var(--bg));
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+
+.message {
+  margin: 0;
+  color: var(--ac);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 540px) {
+  .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -81,6 +81,16 @@ export default function PlayerClient({ children }: { children: ReactNode }) {
   return (
     <main className={styles.stage}>
       <div className={styles.frame} onClick={handleClick}>
+        <Link
+          aria-label="Sair da retrospectiva e voltar ao usuário"
+          className={styles.closeButton}
+          href={`/${encodeURIComponent(usuario)}`}
+          title="Voltar à página do usuário"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </Link>
         <nav aria-label="Progresso do Wrapped" className={styles.progress}>
           {TELA_SLUGS.map((slug, index) => (
             <Link

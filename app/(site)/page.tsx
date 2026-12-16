@@ -2,43 +2,43 @@ import Link from "next/link";
 import { cacheLife, cacheTag } from "next/cache";
 import { Suspense } from "react";
 import { GerarWrappedForm } from "@/app/GerarWrappedForm";
-import { getSupabaseServerClient, type WrappedRow } from "@/lib/supabase";
+import {
+  getSupabaseServerClient,
+  getTopViewedWrappeds,
+  type WrappedRow,
+} from "@/lib/supabase";
 import { Pagina } from "./pagina";
+import styles from "./pagina.module.css";
 
-type ViewedWrapped = Pick<WrappedRow, "id" | "username" | "year" | "views">;
 type RecentWrapped = Pick<WrappedRow, "id" | "username" | "year">;
 
 async function WrappedMaisVistos() {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("ranking-views");
-
-  const supabase = getSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("wrapped")
-    .select("id, username, year, views")
-    .order("views", { ascending: false })
-    .order("updated_at", { ascending: false })
-    .limit(5);
-
-  if (error) throw error;
-
-  const wrapped = data as ViewedWrapped[];
+  const wrapped = await getTopViewedWrappeds();
 
   return (
-    <section>
-      <h2>Wrapped mais vistos</h2>
+    <section className={styles.collection}>
+      <div className={styles.sectionHeading}>
+        <div>
+          <p className={styles.sectionMeta}>A comunidade está vendo</p>
+          <h2 className={styles.sectionTitle}>Wrapped mais vistos</h2>
+        </div>
+      </div>
       {wrapped.length > 0 ? (
-        <ol>
+        <ol className={styles.wrappedList}>
           {wrapped.map((item) => (
-            <li key={item.id}>
-              {item.username} ({item.year}) —{" "}
-              {item.views.toLocaleString("pt-BR")} visualizações
+            <li className={styles.wrappedItem} key={item.id}>
+              <span className={styles.wrappedIdentity}>
+                <strong>{item.username}</strong>
+                <span>WRAPPED / {item.year}</span>
+              </span>
+              <span className={styles.wrappedMetric}>
+                {item.views.toLocaleString("pt-BR")} views
+              </span>
             </li>
           ))}
         </ol>
       ) : (
-        <p>Ainda não há Wrapped publicados.</p>
+        <p className={styles.emptyState}>Ainda não há Wrapped publicados.</p>
       )}
     </section>
   );
@@ -61,18 +61,29 @@ async function WrappedRecentes() {
   const wrapped = data as RecentWrapped[];
 
   return (
-    <section>
-      <h2>Wrapped recentes</h2>
+    <section className={styles.collection}>
+      <div className={styles.sectionHeading}>
+        <div>
+          <p className={styles.sectionMeta}>Novos projetos</p>
+          <h2 className={styles.sectionTitle}>Wrapped recentes</h2>
+        </div>
+      </div>
       {wrapped.length > 0 ? (
-        <ol>
+        <ol className={styles.wrappedList}>
           {wrapped.map((item) => (
-            <li key={item.id}>
-              {item.username} ({item.year})
+            <li className={styles.wrappedItem} key={item.id}>
+              <span className={styles.wrappedIdentity}>
+                <strong>{item.username}</strong>
+                <span>WRAPPED / {item.year}</span>
+              </span>
+              <span aria-hidden="true" className={styles.wrappedMetric}>
+                RECENT
+              </span>
             </li>
           ))}
         </ol>
       ) : (
-        <p>Ainda não há Wrapped publicados.</p>
+        <p className={styles.emptyState}>Ainda não há Wrapped publicados.</p>
       )}
     </section>
   );
@@ -80,18 +91,19 @@ async function WrappedRecentes() {
 
 function ListaSkeleton({ titulo }: { titulo: string }) {
   return (
-    <section aria-busy="true" aria-label={`Carregando: ${titulo}`}>
-      <h2>{titulo}</h2>
-      <ul aria-hidden="true" style={{ display: "grid", gap: "0.75rem" }}>
+    <section
+      aria-busy="true"
+      aria-label={`Carregando: ${titulo}`}
+      className={styles.collection}
+    >
+      <h2 className={styles.sectionTitle}>{titulo}</h2>
+      <ul aria-hidden="true" className={styles.skeletonList}>
         {Array.from({ length: 3 }, (_, index) => (
           <li
+            className={styles.skeletonRow}
             key={index}
             style={{
-              width: `${82 - index * 12}%`,
-              height: "1.25rem",
-              borderRadius: "0.25rem",
-              background:
-                "color-mix(in srgb, var(--fg) 18%, transparent)",
+              width: `${92 - index * 8}%`,
             }}
           />
         ))}
@@ -103,20 +115,41 @@ function ListaSkeleton({ titulo }: { titulo: string }) {
 export default function PaginaInicial() {
   return (
     <Pagina>
-      <h1>GitHub Wrapped</h1>
-      <GerarWrappedForm />
-      <nav style={{ display: "flex", gap: "1rem", marginTop: "1rem" }}>
-        <Link href="/ranking">Ranking</Link>
-        <Link href="/torvalds">Capa (/torvalds)</Link>
-        <Link href="/torvalds/numeros">Tela (/torvalds/numeros)</Link>
-        <Link href="/torvalds/compartilhar">Compartilhar (/torvalds/compartilhar)</Link>
-      </nav>
-      <Suspense fallback={<ListaSkeleton titulo="Wrapped mais vistos" />}>
-        <WrappedMaisVistos />
-      </Suspense>
-      <Suspense fallback={<ListaSkeleton titulo="Wrapped recentes" />}>
-        <WrappedRecentes />
-      </Suspense>
+      <div className={styles.homeLayout}>
+        <header className={styles.hero}>
+          <p className={styles.heroEyebrow}>RETROSPECTIVA DO GITHUB</p>
+          <h1 className={styles.heroTitle}>
+            GitHub <span>Wrapped</span>
+          </h1>
+          <p className={styles.heroCopy}>
+            Um ano de commits, projetos e ideias. Sua história de código,
+            contada em uma retrospectiva feita para você.
+          </p>
+        </header>
+
+        <section className={styles.generator}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.sectionMeta}>Comece por aqui</p>
+              <h2 className={styles.sectionTitle}>Gere seu Wrapped</h2>
+            </div>
+          </div>
+          <GerarWrappedForm />
+
+          <nav aria-label="Navegação" className={styles.navigation}>
+            <Link href="/ranking">Ranking</Link>
+          </nav>
+        </section>
+
+        <div className={styles.collections}>
+          <Suspense fallback={<ListaSkeleton titulo="Wrapped mais vistos" />}>
+            <WrappedMaisVistos />
+          </Suspense>
+          <Suspense fallback={<ListaSkeleton titulo="Wrapped recentes" />}>
+            <WrappedRecentes />
+          </Suspense>
+        </div>
+      </div>
     </Pagina>
   );
 }

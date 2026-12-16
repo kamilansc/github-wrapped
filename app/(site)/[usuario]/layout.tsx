@@ -1,10 +1,18 @@
 import { Suspense, type CSSProperties } from "react";
 import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
+import styles from "./wrapped.module.css";
 
 type ThemeVariables = CSSProperties &
   Record<
-    "--bg" | "--fg" | "--ac" | "--a" | "--b" | "--c1" | "--c2" | "--c3",
+    | "--palette-bg"
+    | "--fg"
+    | "--ac"
+    | "--a"
+    | "--b"
+    | "--c1"
+    | "--c2"
+    | "--c3",
     string
   >;
 
@@ -34,7 +42,7 @@ async function ConteudoLayout({
   }
 
   const themeStyle: ThemeVariables = {
-    "--bg": palette.bg,
+    "--palette-bg": palette.bg,
     "--fg": palette.fg,
     "--ac": palette.accent,
     "--a": palette.c1,
@@ -54,7 +62,13 @@ async function ConteudoLayout({
 
 export default function UsuarioLayout(props: LayoutProps<"/[usuario]">) {
   return (
-    <Suspense fallback={<p>Carregando Wrapped...</p>}>
+    <Suspense
+      fallback={
+        <main className={styles.coverPage}>
+          <p className={styles.routeLoading}>Carregando Wrapped...</p>
+        </main>
+      }
+    >
       <ConteudoLayout {...props} />
     </Suspense>
   );
