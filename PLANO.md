@@ -274,13 +274,29 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 ## Etapa 8 — Tratamento de Erros (recurso 5)
 
 - `not-found.tsx` em `[usuario]` para usuário inexistente
-- `error.tsx` em `[tela]` com botão "Tentar de novo" (`reset`)
-- Testar os dois: usuário inexistente (404) e limite da API (simular com token inválido ou muitas chamadas)
+- `error.tsx` em `[tela]` com botão "Tentar de novo" (`retry`)
+- Testar o 404 de um Wrapped inexistente e a recuperação de um erro inesperado durante a renderização de uma tela
+- Falhas esperadas da API na geração são comunicadas pelo estado do formulário (`gerarWrapped`); elas não são tratadas pelo `error.tsx` do player
 
-**Arquivos:** `[usuario]/not-found.tsx`, `(player)/[tela]/error.tsx`
-**Pronto quando:** um usuário que não existe mostra a página própria e uma falha da API mostra o botão de tentar de novo.
+**Arquivos:** `[usuario]/not-found.tsx`, `[usuario]/layout.tsx`, `(player)/[tela]/error.tsx`, `[usuario]/compartilhar/page.tsx`, `[usuario]/@modal/(.)compartilhar/page.tsx`
+**Pronto quando:** um Wrapped inexistente mostra a página 404 própria; um erro inesperado ao renderizar uma tela mostra o fallback com botão de nova tentativa.
 **Commit:** `feat: tratamento de erros`
-**Aprendi:** _(preencher)_
+
+**O que foi feito:**
+- Criada a página 404 específica do segmento `[usuario]`, com link para voltar à Home.
+- Criado o `error.tsx` das telas como Client Component, com mensagem de erro e botão **Tentar de novo**.
+- A verificação de Wrapped ausente foi retirada do layout do usuário e deixada para as páginas filhas. O layout envolve o boundary `not-found.tsx`; por isso, o boundary do mesmo segmento não captura um `notFound()` lançado pelo próprio layout.
+- As rotas provisórias de compartilhar e do modal passaram a verificar o Wrapped antes de exibir conteúdo, preservando o 404 que antes era garantido pelo layout.
+- O botão usa `retry()` da documentação instalada do Next.js 16.5.1. Esse método tenta renderizar o segmento novamente; `reset()` apenas limpa o estado do boundary.
+
+**Aprendi:**
+| Tema | Aprendizado |
+|---|---|
+| Hierarquia de layouts e `not-found.tsx` | O layout envolve a página e o `not-found.tsx` do mesmo segmento. Por isso, um `notFound()` no layout não é capturado pelo boundary que está dentro dele; a decisão de 404 deve acontecer em uma página filha ou ser tratada por um segmento pai. |
+| `error.tsx` | É um Client Component que funciona como Error Boundary para erros inesperados durante a renderização do segmento e de seus descendentes. Não substitui o tratamento de erros esperados de formulários e Server Actions. |
+| `retry()` no Next.js 16.5.1 | A API documentada para o botão de nova tentativa re-renderiza o segmento e refaz o carregamento; `reset()` limpa o estado do boundary sem refazer a busca. |
+| Erros esperados em Server Actions | A falha da API do GitHub em `gerarWrapped` é devolvida como estado do formulário. Portanto, token inválido deve ser testado pelo feedback do formulário, não pelo `error.tsx` do player. |
+| Instant UI | Com `cacheComponents`, o Next valida o que consegue renderizar de imediato em desenvolvimento. Uma exceção lançada antes do boundary apropriado pode impedir essa validação e gerar o diagnóstico de segmento bloqueado. |
 
 ## Etapa 9 — Sistema de Cache (recurso 8)
 

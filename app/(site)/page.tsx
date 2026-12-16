@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { GerarWrappedForm } from "@/app/GerarWrappedForm";
 import { getSupabaseServerClient, type WrappedRow } from "@/lib/supabase";
+import { Pagina } from "./pagina";
 
 type ViewedWrapped = Pick<WrappedRow, "id" | "username" | "year" | "views">;
 type RecentWrapped = Pick<WrappedRow, "id" | "username" | "year">;
@@ -92,7 +93,7 @@ function ListaSkeleton({ titulo }: { titulo: string }) {
 
 export default function PaginaInicial() {
   return (
-    <main style={{ display: "grid", gap: "1rem", padding: "2rem" }}>
+    <Pagina>
       <h1>GitHub Wrapped</h1>
       <GerarWrappedForm />
       <nav style={{ display: "flex", gap: "1rem", marginTop: "1rem" }}>
@@ -107,6 +108,6 @@ export default function PaginaInicial() {
       <Suspense fallback={<ListaSkeleton titulo="Wrapped recentes" />}>
         <WrappedRecentes />
       </Suspense>
-    </main>
+    </Pagina>
   );
 }

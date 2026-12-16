@@ -21,6 +21,15 @@
   box-shadow: 0 2cqw 8cqw rgb(0 0 0 / 38%);
 }
 
+@media (min-width: 768px) and (hover: hover) {
+  .frame {
+    --h: min(92dvh, 900px);            /* computador: 92% da altura, máx. 900px */
+    width: calc(var(--h) * 9 / 16);
+    height: var(--h);
+    border-radius: 28px;
+  }
+}
+
 .progress {
   position: absolute;
   z-index: 10;

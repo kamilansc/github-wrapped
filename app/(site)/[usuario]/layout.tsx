@@ -1,5 +1,4 @@
 import { Suspense, type CSSProperties } from "react";
-import { notFound } from "next/navigation";
 import { getWrapped } from "@/lib/supabase";
 import { getCurrentYear } from "@/lib/year";
 
@@ -20,7 +19,14 @@ async function ConteudoLayout({
     await getCurrentYear(),
   );
 
-  if (!wrapped) notFound();
+  if (!wrapped) {
+    return (
+      <>
+        {children}
+        {modal}
+      </>
+    );
+  }
 
   const palette = wrapped.data.palette;
   if (!palette) {

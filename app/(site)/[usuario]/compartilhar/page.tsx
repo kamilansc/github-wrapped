@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { getWrapped } from "@/lib/supabase";
+import { getCurrentYear } from "@/lib/year";
 
 async function ConteudoCompartilhar({
   params,
@@ -7,6 +10,11 @@ async function ConteudoCompartilhar({
   params: Promise<{ usuario: string }>;
 }) {
   const { usuario } = await params;
+  const wrapped = await getWrapped(
+    usuario.toLowerCase(),
+    await getCurrentYear(),
+  );
+  if (!wrapped) notFound();
 
   return (
     <>

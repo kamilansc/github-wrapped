@@ -1,0 +1,11 @@
+.pagina {
+  container-type: inline-size;
+  width: min(100% - 32px, 800px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 2rem 0;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  background-color: var(--bg);
+}
