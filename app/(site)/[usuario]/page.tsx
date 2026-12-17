@@ -27,7 +27,6 @@ async function ConteudoCapa({
               alt={`Avatar de ${usuario}`}
               className={styles.avatarImage}
               height={160}
-              priority
               src={wrapped.data.avatarUrl}
               width={160}
             />

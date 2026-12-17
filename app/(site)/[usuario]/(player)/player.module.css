@@ -57,6 +57,11 @@
     aspect-ratio: auto;
     border-radius: 0;
     box-shadow: none;
+    background:
+      radial-gradient(95% 42% at 15% 0%, color-mix(in srgb, var(--ac) 22%, transparent), transparent 72%),
+      radial-gradient(90% 42% at 85% 100%, color-mix(in srgb, var(--c3) 26%, transparent), transparent 74%),
+      radial-gradient(70% 35% at 50% 50%, color-mix(in srgb, var(--b) 14%, transparent), transparent 78%),
+      var(--palette-bg, var(--bg));
   }
 
 }
@@ -164,22 +169,22 @@
 
 @media (max-width: 767px) {
   .closeButton {
-    top: calc(1.5cqw + env(safe-area-inset-top, 0px));
-    right: calc(3cqw + env(safe-area-inset-right, 0px));
+    top: calc(0.75rem + env(safe-area-inset-top, 0px));
+    right: calc(1rem + env(safe-area-inset-right, 0px));
   }
 
   .progress {
-    top: calc(2.2cqw + env(safe-area-inset-top, 0px));
-    left: calc(3cqw + env(safe-area-inset-left, 0px));
-    right: calc(15cqw + env(safe-area-inset-right, 0px));
+    top: calc(1.9rem + env(safe-area-inset-top, 0px));
+    left: calc(1rem + env(safe-area-inset-left, 0px));
+    right: calc(4.25rem + env(safe-area-inset-right, 0px));
   }
 
   .screen {
     padding:
-      calc(12cqw + env(safe-area-inset-top, 0px))
-      calc(6cqw + env(safe-area-inset-right, 0px))
-      calc(5cqw + env(safe-area-inset-bottom, 0px))
-      calc(6cqw + env(safe-area-inset-left, 0px));
+      calc(4.25rem + env(safe-area-inset-top, 0px))
+      calc(1.25rem + env(safe-area-inset-right, 0px))
+      calc(1.5rem + env(safe-area-inset-bottom, 0px))
+      calc(1.25rem + env(safe-area-inset-left, 0px));
   }
 }
 

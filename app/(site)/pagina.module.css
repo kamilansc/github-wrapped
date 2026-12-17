@@ -7,7 +7,7 @@
   padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 7vw, 5rem);
   display: grid;
   align-content: start;
-  gap: clamp(2rem, 6vw, 4rem);
+  gap: clamp(1.5rem, 4.5vw, 2.75rem);
   background: transparent;
 }
 
@@ -17,19 +17,13 @@
 }
 
 .hero {
-  /* position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  border-radius: clamp(1.5rem, 4vw, 2.5rem); */
   position: relative;
   display: grid;
-  gap: 0.75rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.5rem;
   background:
     radial-gradient(70% 90% at 92% 10%, color-mix(in srgb, var(--c2) 20%, transparent), transparent 68%),
     radial-gradient(50% 75% at 12% 100%, color-mix(in srgb, var(--c3) 12%, transparent), transparent 70%),
@@ -50,6 +44,49 @@
   pointer-events: none;
 }
 
+.heroTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.heroNavLink {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--c2) 38%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--c2) 14%, var(--bg));
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.heroNavLink:hover {
+  border-color: color-mix(in srgb, var(--ac) 56%, transparent);
+  background: color-mix(in srgb, var(--c2) 24%, var(--bg));
+  transform: translateY(-1px);
+}
+
+.heroNavLink:active {
+  transform: translateY(0);
+}
+
+.heroNavIcon {
+  color: var(--ac);
+  flex-shrink: 0;
+}
+
 .heroEyebrow,
 .eyebrow,
 .sectionMeta {
@@ -63,26 +100,44 @@
 }
 
 .heroTitle {
-  max-width: 12ch;
-  margin: clamp(0.75rem, 2vw, 1rem) 0 0;
-  font-size: clamp(3rem, 8vw, 4.75rem);
+  max-width: 15ch;
+  font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 800;
-  letter-spacing: -0.085em;
-  line-height: 0.85;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 .heroTitle span {
-  display: block;
   color: color-mix(in srgb, var(--ac) 66%, var(--fg));
 }
 
 .heroCopy {
   max-width: 35rem;
-  margin: clamp(0.9rem, 2.5vw, 1.25rem) 0 0;
   color: color-mix(in srgb, var(--fg) 76%, transparent);
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
   line-height: 1.6;
+}
+
+/* Rascunho: badges discretas no rodapé do card hero */
+.heroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroBadges li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .generator {
@@ -99,7 +154,7 @@
 
 .sectionTitle {
   margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
   font-weight: 750;
   letter-spacing: -0.05em;
   line-height: 1.05;
@@ -108,6 +163,7 @@
 .collection {
   min-width: 0;
   display: grid;
+  align-content: start;
   gap: 1rem;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
@@ -115,10 +171,135 @@
   background: color-mix(in srgb, var(--fg) 2%, transparent);
 }
 
+.rankingSpotlight {
+  grid-template-rows: auto auto 1fr auto;
+  border-color: color-mix(in srgb, var(--ac) 22%, transparent);
+  background:
+    radial-gradient(85% 95% at 100% 0%, color-mix(in srgb, var(--c2) 11%, transparent), transparent 68%),
+    radial-gradient(60% 70% at 0% 100%, color-mix(in srgb, var(--ac) 6%, transparent), transparent 72%),
+    color-mix(in srgb, var(--bg) 76%, #10101e);
+  box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 16%);
+}
+
+.spotlightCopy {
+  margin: 0;
+  color: color-mix(in srgb, var(--fg) 74%, transparent);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.spotlightList {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spotlightItem {
+  min-width: 0;
+}
+
+.spotlightLeader {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--bg) 72%, var(--fg) 4%);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.spotlightLeader:hover {
+  border-color: color-mix(in srgb, var(--ac) 46%, transparent);
+  background: color-mix(in srgb, var(--ac) 7%, var(--bg));
+  transform: translateY(-1px);
+}
+
+.spotlightRank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.spotlightItem:nth-child(1) .spotlightLeader {
+  border-color: color-mix(in srgb, var(--ac) 26%, transparent);
+  background: color-mix(in srgb, var(--ac) 5%, var(--bg));
+}
+
+.spotlightItem:nth-child(1) .spotlightRank {
+  border-color: color-mix(in srgb, var(--ac) 36%, transparent);
+  background: color-mix(in srgb, var(--ac) 14%, var(--bg));
+  color: var(--ac);
+}
+
+.spotlightItem:nth-child(2) .spotlightRank {
+  border-color: color-mix(in srgb, var(--c2) 28%, transparent);
+  background: color-mix(in srgb, var(--c2) 10%, var(--bg));
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
+}
+
+.spotlightItem:nth-child(3) .spotlightRank {
+  border-color: color-mix(in srgb, var(--c3) 26%, transparent);
+  background: color-mix(in srgb, var(--c3) 8%, var(--bg));
+  color: color-mix(in srgb, var(--fg) 84%, transparent);
+}
+
+.spotlightCta {
+  min-height: 44px;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ac) 34%, transparent);
+  border-radius: 0.9rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ac) 22%, var(--bg)),
+    color-mix(in srgb, var(--c2) 24%, var(--bg))
+  );
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.spotlightCta:hover {
+  border-color: color-mix(in srgb, var(--ac) 52%, transparent);
+  box-shadow: 0 0.4rem 1.1rem color-mix(in srgb, var(--c2) 16%, transparent);
+  transform: translateY(-1px);
+}
+
+.spotlightCta:active {
+  transform: translateY(0);
+}
+
 .collections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: clamp(1.5rem, 4vw, 2.5rem);
 }
 
@@ -140,6 +321,7 @@
   border: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
   border-radius: 1rem;
   background: color-mix(in srgb, var(--fg) 3%, transparent);
+  text-decoration: none;
   transition:
     border-color 140ms ease,
     background-color 140ms ease;
@@ -176,6 +358,7 @@
   flex: 0 0 auto;
   color: var(--ac);
   text-align: right;
+  white-space: nowrap;
 }
 
 .emptyState {
@@ -202,38 +385,6 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
-.navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.navigation a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.65rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--fg) 2%, transparent);
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-decoration: none;
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-
-.navigation a:hover {
-  border-color: color-mix(in srgb, var(--ac) 32%, transparent);
-  background: color-mix(in srgb, var(--ac) 6%, transparent);
-}
-
-.navigation a:active {
-  background: color-mix(in srgb, var(--ac) 10%, transparent);
-}
-
 @keyframes shimmer {
   to {
     background-position: -220% 0;
@@ -243,11 +394,6 @@
 @media (max-width: 540px) {
   .wrappedItem {
     align-items: flex-start;
-  }
-
-  .wrappedMetric {
-    max-width: 44%;
-    overflow-wrap: anywhere;
   }
 }
 
@@ -263,7 +409,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wrappedItem,
-  .navigation a {
+  .heroNavLink,
+  .spotlightLeader,
+  .spotlightCta {
     transition: none;
   }
 

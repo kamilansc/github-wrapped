@@ -23,13 +23,21 @@ export default async function PaginaRanking() {
   return (
     <Pagina>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>GitHub Wrapped</p>
+        <div className={styles.headerTop}>
+          <p className={styles.eyebrow}>GitHub Wrapped</p>
+          <Link className={styles.headerBackLink} href="/">
+            ← Início
+          </Link>
+        </div>
         <h1>Ranking</h1>
       </header>
 
       <div className={styles.rankings}>
         <section className={styles.rankingSection}>
-          <h2>Mais vistos</h2>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionMeta}>Mais acessados</p>
+            <h2>Mais vistos</h2>
+          </div>
           {maisVistos.length > 0 ? (
             <ol className={styles.list}>
               {maisVistos.map((wrapped) => (
@@ -56,7 +64,10 @@ export default async function PaginaRanking() {
         </section>
 
         <section className={`${styles.rankingSection} ${styles.reactionsSection}`}>
-          <h2>Mais reagidos</h2>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionMeta}>Favoritos da comunidade</p>
+            <h2>Mais reagidos</h2>
+          </div>
           {maisReagidos.length > 0 ? (
             <ol className={`${styles.list} ${styles.reactionList}`}>
               {maisReagidos.map((wrapped) => (
@@ -98,9 +109,6 @@ export default async function PaginaRanking() {
         </section>
       </div>
 
-      <nav className={styles.navigation}>
-        <Link href="/">Voltar ao início</Link>
-      </nav>
     </Pagina>
   );
 }

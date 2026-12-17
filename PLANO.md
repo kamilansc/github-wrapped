@@ -399,7 +399,7 @@ Se o tempo apertar, a ordem de corte é: modal de compartilhar com polimento, pa
 - Gravar o vídeo no YouTube (público ou não listado) com a avaliação crítica do Next.js, seguindo o roteiro do enunciado
 - Entregar no Classroom: link do repositório, do app e do vídeo
 
-**Commit:** `docs: personaliza README do repositório e finaliza preenchimento do plano de desenvolvimento utilizado.`
+**Commit:** `docs: personaliza README do repositório e finaliza preenchimento do plano de desenvolvimento `
 
 ---
 

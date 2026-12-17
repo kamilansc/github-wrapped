@@ -284,10 +284,20 @@ function TelaResumo({
   year: number;
 }) {
   const activeDay = metrics.rhythm?.topDay || "sem dados";
+  const favoritePeriod = metrics.rhythm?.topPeriod || "sem dados";
   const followers =
     typeof metrics.followers === "number" &&
     Number.isFinite(metrics.followers)
       ? metrics.followers.toLocaleString("pt-BR")
+      : "sem dados";
+  const stars =
+    typeof metrics.stars === "number" && Number.isFinite(metrics.stars)
+      ? metrics.stars.toLocaleString("pt-BR")
+      : "sem dados";
+  const recent30Days =
+    typeof metrics.recent30Days?.events === "number" &&
+    Number.isFinite(metrics.recent30Days.events)
+      ? `${metrics.recent30Days.events.toLocaleString("pt-BR")} eventos`
       : "sem dados";
   const mainLanguage = metrics.topLanguages?.[0]?.name || "sem dados";
 
@@ -310,14 +320,26 @@ function TelaResumo({
             <strong>{activeDay}</strong>
           </p>
           <p className={styles.summaryFact}>
+            <span>periodo_favorito</span>
+            <strong>{favoritePeriod}</strong>
+          </p>
+          <p className={styles.summaryFact}>
             <span>seguidores</span>
             <strong>{followers}</strong>
+          </p>
+          <p className={styles.summaryFact}>
+            <span>estrelas</span>
+            <strong>{stars}</strong>
           </p>
           <p className={styles.summaryFact}>
             <span>linguagem_principal</span>
             <strong>{mainLanguage}</strong>
           </p>
           <p className={styles.summaryFact}>
+            <span>atividade_30d</span>
+            <strong>{recent30Days}</strong>
+          </p>
+          <p className={`${styles.summaryFact} ${styles.summaryFactWide}`}>
             <span>top_repository</span>
             <strong>
               {metrics.featuredRepo?.name ?? "nenhum repositório público"}

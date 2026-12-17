@@ -8,11 +8,30 @@
   box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
 }
 
+.labelGroup {
+  display: grid;
+  gap: 0.3rem;
+}
+
 .label {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: color-mix(in srgb, var(--fg) 68%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 0.75rem;
 }
 
 .inputWrap {
@@ -62,14 +81,14 @@
 }
 
 .button {
-  min-height: 3.2rem;
-  justify-self: start;
-  padding: 0.8rem 1.4rem;
+  min-height: 3.6rem;
+  padding: 0.8rem 1.5rem;
   border: 1px solid color-mix(in srgb, var(--ac) 34%, transparent);
-  border-radius: 0.8rem;
+  border-radius: 0.9rem;
   background: color-mix(in srgb, var(--ac) 30%, var(--bg));
   color: var(--fg);
   font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 140ms ease,
@@ -98,6 +117,10 @@
 }
 
 @media (max-width: 540px) {
+  .formRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .button {
     width: 100%;
   }

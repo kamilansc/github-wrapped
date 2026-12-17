@@ -514,6 +514,10 @@
   background: color-mix(in srgb, var(--fg) 2%, transparent);
 }
 
+.summaryFactWide {
+  grid-column: 1 / -1;
+}
+
 .summaryFact span {
   color: color-mix(in srgb, var(--fg) 64%, transparent);
   font-family: var(--font-mono);
@@ -806,12 +810,12 @@
 
 @media (max-width: 767px) and (orientation: portrait) {
   .slide {
-    gap: clamp(0.55rem, 2.2cqw, 0.85rem);
+    gap: clamp(0.65rem, 2.5cqw, 1rem);
   }
 
   .slideTitle {
     max-width: 22ch;
-    font-size: clamp(1.8rem, 7.5cqw, 2.4rem);
+    font-size: clamp(1.85rem, 8cqw, 2.5rem);
   }
 
   .slideNumbers,
@@ -822,7 +826,7 @@
     display: grid;
     align-content: center;
     align-items: stretch;
-    row-gap: clamp(0.65rem, 2.8cqw, 1rem);
+    row-gap: clamp(1rem, 3.5cqw, 1.5rem);
   }
 
   .slideNumbers {
@@ -832,7 +836,6 @@
       "eyebrow"
       "title"
       "stats";
-    align-content: center;
   }
 
   .slideNumbers > .eyebrow {
@@ -846,24 +849,27 @@
   .slideNumbers > .statGrid {
     grid-area: stats;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
+    grid-auto-rows: minmax(clamp(6.5rem, 16dvh, 8.5rem), auto);
     align-content: center;
-    gap: clamp(0.5rem, 2cqw, 0.8rem);
+    column-gap: clamp(0.75rem, 3cqw, 1rem);
+    row-gap: clamp(0.85rem, 2.2dvh, 1.25rem);
   }
 
   .slideNumbers .statGrid > :nth-child(5) {
     grid-column: 1 / -1;
-    width: calc(50% - clamp(0.25rem, 1cqw, 0.4rem));
-    justify-self: center;
+    width: 100%;
+    grid-template-columns: auto auto;
+    justify-content: center;
   }
 
   .statCard {
-    gap: clamp(0.45rem, 2cqw, 0.7rem);
-    padding: clamp(0.5rem, 2.4cqw, 0.7rem);
+    align-content: center;
+    gap: clamp(0.65rem, 2.8cqw, 0.9rem);
+    padding: clamp(1rem, 4cqw, 1.25rem);
   }
 
   .statValue {
-    font-size: clamp(1.2rem, 6.4cqw, 1.7rem);
+    font-size: clamp(1.5rem, 7.5cqw, 2rem);
   }
 
   .slideLanguages {
@@ -894,25 +900,25 @@
   .slideLanguages > .languageList {
     align-content: start;
     grid-auto-rows: auto;
-    gap: clamp(0.5rem, 1.8cqw, 0.75rem);
+    gap: clamp(0.85rem, 3.5cqw, 1.35rem);
   }
 
   .languageItem {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    gap: clamp(0.55rem, 2.5cqw, 0.8rem);
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: clamp(0.65rem, 2.8cqw, 0.9rem);
   }
 
   .languageGlyph {
-    width: 2.5rem;
-    font-size: clamp(0.7rem, 3cqw, 0.85rem);
+    width: 2.75rem;
+    font-size: clamp(0.78rem, 3.2cqw, 0.95rem);
   }
 
   .languageHeading {
-    font-size: clamp(0.9rem, 3.8cqw, 1.1rem);
+    font-size: clamp(0.95rem, 4.2cqw, 1.2rem);
   }
 
   .languageTrack {
-    height: clamp(5px, 1.6cqw, 7px);
+    height: clamp(7px, 2cqw, 10px);
   }
 
   .slideFeature {
@@ -930,23 +936,41 @@
   }
 
   .slideFeature > .featuredCard {
-    align-content: start;
-    gap: clamp(0.5rem, 2.2cqw, 0.75rem);
-    padding: clamp(0.75rem, 3.5cqw, 1rem);
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.9rem, 3.6cqw, 1.25rem);
+    padding: clamp(1.25rem, 5cqw, 1.75rem);
   }
 
   .repoName {
-    font-size: clamp(1.7rem, 7.5cqw, 2.3rem);
+    font-size: clamp(1.8rem, 8cqw, 2.45rem);
   }
 
   .repoDescription {
-    font-size: clamp(0.85rem, 3.4cqw, 1rem);
-    -webkit-line-clamp: 3;
+    font-size: clamp(0.92rem, 3.7cqw, 1.06rem);
+    line-height: 1.5;
+    -webkit-line-clamp: 6;
   }
 
   .repoStats {
     gap: clamp(0.5rem, 2.5cqw, 0.8rem);
-    font-size: clamp(0.75rem, 3.2cqw, 0.95rem);
+    font-size: clamp(0.78rem, 3.2cqw, 0.95rem);
+  }
+
+  .repoLink {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--ac) 34%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ac) 10%, transparent);
+    text-decoration: none;
+    font-size: clamp(0.88rem, 3.5cqw, 1rem);
   }
 
   .slideRhythm {
@@ -983,21 +1007,23 @@
 
   .slideRhythm > .rhythmNote {
     grid-area: note;
+    align-self: end;
+    text-align: center;
   }
 
   .rhythmCard {
-    align-content: start;
-    padding: clamp(0.65rem, 3cqw, 0.9rem);
+    align-content: center;
+    padding: clamp(0.85rem, 4cqw, 1.25rem);
   }
 
   .rhythmValue {
-    font-size: clamp(1.35rem, 6.5cqw, 1.9rem);
+    font-size: clamp(1.5rem, 7.5cqw, 2.2rem);
   }
 
   .weekTimeline {
     align-self: center;
     gap: clamp(0.3rem, 1.5cqw, 0.5rem);
-    padding: clamp(0.6rem, 2.5cqw, 0.8rem);
+    padding: clamp(0.8rem, 3.5cqw, 1.1rem);
   }
 
   .slideSummary {
@@ -1021,30 +1047,35 @@
 
   .slideSummary > .summaryCard {
     grid-area: card;
-    align-content: start;
-    padding: clamp(0.65rem, 2.8cqw, 0.9rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(0.75rem, 3cqw, 1.1rem);
+    padding: clamp(0.9rem, 3.8cqw, 1.25rem);
   }
 
   .summaryFacts {
-    grid-template-rows: auto auto;
-    gap: clamp(0.4rem, 1.8cqw, 0.65rem);
+    flex: 1;
+    grid-auto-rows: auto;
+    gap: clamp(0.5rem, 2.2cqw, 0.75rem);
   }
 
   .summaryFact {
-    padding: clamp(0.5rem, 2.4cqw, 0.75rem);
+    align-content: center;
+    padding: clamp(0.6rem, 2.8cqw, 0.85rem);
   }
 
   .summaryFact span {
-    font-size: clamp(0.62rem, 2.7cqw, 0.78rem);
+    font-size: clamp(0.65rem, 2.7cqw, 0.8rem);
   }
 
   .summaryFact strong {
-    font-size: clamp(0.82rem, 3.7cqw, 1rem);
+    font-size: clamp(0.88rem, 3.8cqw, 1.08rem);
   }
 
   .slideSummary > form {
     grid-area: update;
-    justify-self: start;
+    justify-self: center;
   }
 }
 
